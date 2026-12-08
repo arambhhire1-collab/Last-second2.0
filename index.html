@@ -1,0 +1,2782 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>LAST SECOND SURVIVAL</title>
+  <!-- Google Fonts: Rajdhani & Inter for Futuristic Geometric Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Rajdhani:ital,wght@0,600;0,700;1,700&display=swap" rel="stylesheet">
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Rajdhani', 'sans-serif'],
+          },
+          colors: {
+            voidbg: '#09090b',
+            cardbg: '#111114',
+            cardhover: '#18181d',
+            borderline: '#24242b',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Base Reset & Futuristic Aesthetic */
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100vw;
+      height: 100dvh;
+      background-color: #09090b;
+      color: #ffffff;
+      font-family: 'Inter', sans-serif;
+      overflow: hidden;
+    }
+
+    /* Safe-area utility classes for notched mobile viewports */
+    .safe-top {
+      padding-top: env(safe-area-inset-top, 0px);
+    }
+    .safe-bottom {
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+    .safe-x {
+      padding-left: env(safe-area-inset-left, 0px);
+      padding-right: env(safe-area-inset-right, 0px);
+    }
+
+    /* Custom Scrollbar for Lists/Grids */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0d0d10;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #27272f;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #3f3f4b;
+    }
+
+    /* Angled Logo Styling with Diagonal Light Slash */
+    .logo-slash-wrapper {
+      position: relative;
+      display: inline-flex;
+      flex-direction: column;
+      line-height: 0.86;
+      font-family: 'Rajdhani', sans-serif;
+      font-weight: 700;
+      font-style: italic;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+    }
+
+    .logo-slash-wrapper::after {
+      content: '';
+      position: absolute;
+      top: -15%;
+      left: 48%;
+      width: 2px;
+      height: 135%;
+      background: linear-gradient(180deg, transparent 0%, rgba(255,255,255,0.95) 50%, transparent 100%);
+      transform: rotate(32deg);
+      box-shadow: 0 0 12px rgba(255, 255, 255, 0.8);
+      pointer-events: none;
+    }
+
+    /* Subtle Geometric Ambient Background Lines */
+    .ambient-bg {
+      background-image:
+        radial-gradient(circle at 50% 35%, rgba(255, 255, 255, 0.04) 0%, transparent 60%),
+        linear-gradient(to right, rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+      background-size: 100% 100%, 48px 48px, 48px 48px;
+    }
+
+    /* Nav Tab Active Underline */
+    .nav-tab {
+      position: relative;
+      transition: all 0.2s ease;
+    }
+    .nav-tab.active {
+      color: #ffffff;
+    }
+    .nav-tab.active::after {
+      content: '';
+      position: absolute;
+      bottom: -1px;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: #ffffff;
+      border-radius: 3px 3px 0 0;
+      box-shadow: 0 0 10px rgba(255,255,255,0.6);
+    }
+
+    /* Hexagonal Achievement Badge */
+    .hex-badge {
+      clip-path: polygon(50% 0%, 95% 25%, 95% 75%, 50% 100%, 5% 75%, 5% 25%);
+    }
+
+    /* Primary White Pill/Rounded Button with Glow */
+    .btn-primary-glow {
+      background: #ffffff;
+      color: #09090b;
+      box-shadow: 0 0 24px rgba(255, 255, 255, 0.25);
+      transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+    }
+    .btn-primary-glow:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 0 32px rgba(255, 255, 255, 0.42);
+      background: #f4f4f6;
+    }
+    .btn-primary-glow:active {
+      transform: scale(0.97);
+    }
+
+    /* Secondary Outlined Button */
+    .btn-outline-clean {
+      background: rgba(17, 17, 20, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #ffffff;
+      transition: all 0.15s ease;
+    }
+    .btn-outline-clean:hover {
+      border-color: rgba(255, 255, 255, 0.55);
+      background: rgba(28, 28, 34, 0.95);
+    }
+    .btn-outline-clean:active {
+      transform: scale(0.97);
+    }
+
+    /* Skin Card Glows & Animations */
+    @keyframes pulseGlow {
+      0%, 100% { transform: scale(1); opacity: 0.92; }
+      50% { transform: scale(1.05); opacity: 1; }
+    }
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .animate-pulse-glow {
+      animation: pulseGlow 2.8s ease-in-out infinite;
+    }
+    .animate-spin-slow {
+      animation: spinSlow 10s linear infinite;
+    }
+
+    /* Canvas Touch Lock */
+    #gameCanvas {
+      touch-action: none;
+      display: block;
+    }
+  </style>
+</head>
+<body class="ambient-bg flex flex-col w-screen h-[100dvh] overflow-hidden select-none">
+
+  <!-- ==================== TOP NAVIGATION BAR ==================== -->
+  <header id="topNav" class="safe-top safe-x w-full min-h-14 sm:min-h-16 bg-[#0b0b0e]/90 border-b border-zinc-800/80 px-3 sm:px-6 flex items-center justify-between z-30 shrink-0 backdrop-blur-md">
+    <!-- Brand Logo -->
+    <button onclick="UI.switchTab('play')" class="flex items-center gap-2 text-left focus:outline-none group">
+      <div class="logo-slash-wrapper text-xl sm:text-2xl text-white group-hover:opacity-90 transition">
+        <span>LAST</span>
+        <span>SECOND</span>
+      </div>
+    </button>
+
+    <!-- Center Navigation Tabs (Desktop & Compact Mobile) -->
+    <nav class="flex items-center h-full gap-1 sm:gap-5 md:gap-7 overflow-x-auto no-scrollbar">
+      <button id="nav-play" onclick="UI.switchTab('play')" class="nav-tab active h-full px-2 sm:px-3 flex items-center gap-1.5 text-xs sm:text-sm font-display font-bold tracking-wider uppercase text-zinc-400 hover:text-white">
+        <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 fill-current" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        <span>PLAY</span>
+      </button>
+      <button id="nav-leaderboard" onclick="UI.switchTab('leaderboard')" class="nav-tab h-full px-2 sm:px-3 flex items-center gap-1.5 text-xs sm:text-sm font-display font-bold tracking-wider uppercase text-zinc-400 hover:text-white">
+        <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 fill-current" viewBox="0 0 24 24"><path d="M5 9.2h3V19H5zM10.6 5h2.8v14h-2.8zm5.6 8H19v6h-2.8z"/></svg>
+        <span class="hidden xs:inline sm:inline">LEADERBOARD</span>
+        <span class="inline sm:hidden">RANKS</span>
+      </button>
+      <button id="nav-achievements" onclick="UI.switchTab('achievements')" class="nav-tab h-full px-2 sm:px-3 flex items-center gap-1.5 text-xs sm:text-sm font-display font-bold tracking-wider uppercase text-zinc-400 hover:text-white">
+        <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 fill-current" viewBox="0 0 24 24"><path d="M19 5h-2V3H7v2H5c-1.1 0-2 .9-2 2v1c0 2.55 1.92 4.63 4.39 4.94A5.01 5.01 0 0 0 11 15.9V19H7v2h10v-2h-4v-3.1a5.01 5.01 0 0 0 3.61-2.96C19.08 12.63 21 10.55 21 8V7c0-1.1-.9-2-2-2zM5 8V7h2v3.82C5.84 10.4 5 9.3 5 8zm14 0c0 1.3-.84 2.4-2 2.82V7h2v1z"/></svg>
+        <span class="hidden sm:inline">ACHIEVEMENTS</span>
+        <span class="inline sm:hidden">AWARDS</span>
+      </button>
+      <button id="nav-cosmetics" onclick="UI.switchTab('cosmetics')" class="nav-tab h-full px-2 sm:px-3 flex items-center gap-1.5 text-xs sm:text-sm font-display font-bold tracking-wider uppercase text-zinc-400 hover:text-white">
+        <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 fill-current" viewBox="0 0 24 24"><path d="M16 3l5 4-2.5 3.5-2.5-1.5V21H8V9L5.5 10.5 3 7l5-4c1.2 1.3 2.6 2 4 2s2.8-.7 4-2z"/></svg>
+        <span class="hidden sm:inline">COSMETICS</span>
+        <span class="inline sm:hidden">SKINS</span>
+      </button>
+    </nav>
+
+    <!-- Right Controls: Stars Currency, Fullscreen Toggle, Audio Toggle, Profile/Settings -->
+    <div class="flex items-center gap-1.5 sm:gap-2.5">
+      <!-- Star Currency Pill -->
+      <div class="flex items-center bg-[#141418] border border-zinc-800 rounded-lg pl-2.5 pr-1 py-1 gap-1.5">
+        <svg class="w-4 h-4 text-amber-400 fill-current shrink-0" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        <span id="headerStarsCount" class="font-display font-bold text-sm sm:text-base tracking-wide text-white">0</span>
+        <button onclick="UI.openBonusModal()" title="Claim Free Stars & Missions" class="w-5 h-5 sm:w-6 sm:h-6 rounded bg-zinc-800 hover:bg-zinc-700 text-zinc-200 flex items-center justify-center text-xs font-bold transition">+</button>
+      </div>
+
+      <!-- Fullscreen Toggle -->
+      <button id="btnFullscreenToggle" onclick="UI.toggleFullscreen()" title="Toggle Fullscreen" class="h-8 sm:h-9 px-2 sm:px-2.5 rounded-lg bg-[#141418] border border-zinc-800 hover:border-zinc-600 flex items-center justify-center gap-1 text-zinc-200 text-xs font-display font-bold tracking-wider transition">
+        <svg id="iconFsEnter" class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/></svg>
+        <svg id="iconFsExit" class="w-4 h-4 fill-current hidden" viewBox="0 0 24 24"><path d="M5 16h3v3h2v-5H5v2zm3-8H5v2h5V5H8v3zm6 11h2v-3h3v-2h-5v5zm2-11V5h-2v5h5V8h-3z"/></svg>
+        <span id="labelFsState" class="hidden lg:inline">FULL</span>
+      </button>
+
+      <!-- Sound Toggle -->
+      <button id="btnAudioToggle" onclick="AudioFX.toggleMute()" title="Toggle Sound" class="w-8 h-8 sm:w-9 sm:h-9 rounded-lg bg-[#141418] border border-zinc-800 hover:border-zinc-600 flex items-center justify-center text-zinc-200 transition">
+        <svg id="iconSoundOn" class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>
+        <svg id="iconSoundOff" class="w-4 h-4 fill-current hidden text-zinc-500" viewBox="0 0 24 24"><path d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z"/></svg>
+      </button>
+
+      <!-- Profile / Settings Button -->
+      <button onclick="UI.openProfileModal()" title="Player Profile & Cloud Sync" class="h-8 sm:h-9 px-2.5 rounded-lg bg-[#141418] border border-zinc-800 hover:border-zinc-600 flex items-center gap-2 text-xs font-semibold text-zinc-200 transition">
+        <span id="cloudStatusDot" class="w-2 h-2 rounded-full bg-emerald-400"></span>
+        <span id="headerUsername" class="hidden md:inline max-w-[90px] truncate">GHOST</span>
+        <svg class="w-4 h-4 text-zinc-400 fill-current" viewBox="0 0 24 24"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.488.488 0 0 0-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.484.484 0 0 0-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN VIEWPORT CONTAINER ==================== -->
+  <main class="flex-1 w-full h-full relative overflow-hidden flex items-center justify-center">
+
+    <!-- ==================== TAB 1: FULL-SCREEN PLAY VIEW ==================== -->
+    <section id="view-play" class="w-full h-full flex flex-col items-center justify-center p-0 m-0 relative overflow-hidden">
+
+      <!-- Full-Bleed Edge-to-Edge Game Arena Wrapper -->
+      <div id="arenaContainer" class="relative w-full h-full bg-[#09090b] border-2 border-white/25 overflow-hidden flex items-center justify-center transition-all duration-300">
+
+        <!-- HTML5 Full-Screen Gameplay Canvas -->
+        <canvas id="gameCanvas" class="w-full h-full block"></canvas>
+
+        <!-- In-Game Top HUD Overlay (Visible while playing) -->
+        <div id="inGameHud" class="hidden safe-top safe-x absolute top-0 left-0 right-0 px-4 sm:px-7 py-3 sm:py-4 flex items-center justify-between pointer-events-none z-10">
+          <div class="flex flex-col bg-black/45 border border-white/10 px-3.5 py-1.5 rounded-xl backdrop-blur-xs">
+            <span class="font-display font-bold text-lg sm:text-2xl tracking-wider text-white drop-shadow">SCORE: <span id="hudScore">0</span></span>
+            <div class="flex items-center gap-1.5 mt-0.5">
+              <span class="text-[10px] font-bold tracking-widest text-zinc-400 uppercase">LVL <span id="hudLevel">1</span></span>
+              <!-- Escalating Difficulty Bars -->
+              <div id="difficultyBars" class="flex items-end gap-0.5 h-2.5">
+                <span class="w-1.5 h-1 bg-white rounded-xs"></span>
+                <span class="w-1.5 h-1.5 bg-zinc-700 rounded-xs"></span>
+                <span class="w-1.5 h-2 bg-zinc-700 rounded-xs"></span>
+                <span class="w-1.5 h-2.5 bg-zinc-700 rounded-xs"></span>
+                <span class="w-1.5 h-2.5 bg-zinc-700 rounded-xs"></span>
+                <span class="w-1.5 h-2.5 bg-zinc-700 rounded-xs"></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2 bg-black/55 border border-white/15 px-3.5 py-1.5 rounded-full backdrop-blur-xs">
+            <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M9 2h6"/></svg>
+            <span id="hudTimer" class="font-display font-bold text-lg sm:text-2xl tracking-widest text-white">00:00</span>
+          </div>
+        </div>
+
+        <!-- Bottom Arena Prompt (Visible during gameplay) -->
+        <div id="inGameFooter" class="hidden safe-bottom safe-x absolute bottom-3 sm:bottom-5 left-0 right-0 flex items-center justify-center gap-4 px-6 sm:px-12 pointer-events-none z-10">
+          <div class="h-[1px] flex-1 max-w-xs bg-gradient-to-r from-transparent to-zinc-700"></div>
+          <span class="text-[11px] font-semibold tracking-[0.22em] text-zinc-400 uppercase">MOVE TO SURVIVE • WASD / ARROWS / TOUCH</span>
+          <div class="h-[1px] flex-1 max-w-xs bg-gradient-to-l from-transparent to-zinc-700"></div>
+        </div>
+
+        <!-- ==================== HOME / START OVERLAY ==================== -->
+        <div id="homeOverlay" class="safe-top safe-bottom safe-x absolute inset-0 bg-[#09090b]/86 backdrop-blur-xs flex flex-col items-center justify-between p-4 sm:p-7 z-20">
+          <!-- Top Player Badge & Missions Quick Drawer -->
+          <div class="w-full max-w-4xl flex items-center justify-between">
+            <button onclick="UI.openProfileModal()" class="flex items-center gap-2 bg-zinc-900/90 hover:bg-zinc-800 border border-zinc-800 px-3 py-1.5 rounded-full text-xs transition">
+              <span id="homePlayerTitle" class="text-[10px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded bg-white/10 text-zinc-200">SURVIVOR</span>
+              <span id="homePlayerName" class="font-semibold text-white">GHOST</span>
+            </button>
+            <div class="text-right">
+              <span class="text-[11px] uppercase tracking-widest text-zinc-400 block">MISSIONS DONE</span>
+              <span id="homeMissionsDone" class="font-display font-bold text-sm text-white">0 / 200</span>
+            </div>
+          </div>
+
+          <!-- Center Title & Primary Play CTA -->
+          <div class="flex flex-col items-center text-center my-auto">
+            <div class="logo-slash-wrapper text-5xl sm:text-7xl text-white mb-2 drop-shadow-[0_0_25px_rgba(255,255,255,0.25)]">
+              <span>LAST</span>
+              <span>SECOND</span>
+            </div>
+            <p class="text-xs sm:text-sm tracking-[0.28em] text-zinc-400 uppercase font-medium mb-8">
+              HOW LONG CAN YOU SURVIVE?
+            </p>
+
+            <button onclick="Game.start()" class="btn-primary-glow w-56 sm:w-64 py-4 sm:py-4.5 rounded-xl font-display font-bold text-2xl tracking-wider flex items-center justify-center gap-3 cursor-pointer">
+              <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+              <span>PLAY</span>
+            </button>
+
+            <div class="mt-6 flex items-center gap-4 text-xs sm:text-sm font-semibold tracking-wider text-zinc-300">
+              <div class="flex items-center gap-1.5">
+                <svg class="w-4 h-4 text-white fill-current" viewBox="0 0 24 24"><path d="M19 5h-2V3H7v2H5c-1.1 0-2 .9-2 2v1c0 2.55 1.92 4.63 4.39 4.94A5.01 5.01 0 0 0 11 15.9V19H7v2h10v-2h-4v-3.1a5.01 5.01 0 0 0 3.61-2.96C19.08 12.63 21 10.55 21 8V7c0-1.1-.9-2-2-2z"/></svg>
+                <span>BEST SCORE: <strong id="homeBestScore" class="text-white">0</strong></span>
+              </div>
+              <span class="text-zinc-600">•</span>
+              <span>TIME: <strong id="homeBestTime" class="text-white">00:00</strong></span>
+            </div>
+          </div>
+
+          <!-- Active Mission Mini-Card on Home Screen -->
+          <div class="w-full max-w-2xl bg-[#111114]/95 border border-zinc-800/90 rounded-xl p-3.5 flex items-center justify-between gap-3">
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center gap-2 mb-1">
+                <span class="text-[10px] font-bold uppercase tracking-widest text-amber-400">ACTIVE MISSION</span>
+                <span id="homeMissionReward" class="text-[10px] font-bold text-zinc-400">+50 ★</span>
+              </div>
+              <p id="homeMissionDesc" class="text-xs sm:text-sm font-semibold text-white truncate">Survive for 20 seconds in a single run</p>
+              <div class="w-full h-1.5 bg-zinc-800 rounded-full mt-1.5 overflow-hidden">
+                <div id="homeMissionBar" class="h-full bg-white rounded-full transition-all duration-300" style="width: 0%"></div>
+              </div>
+            </div>
+            <button onclick="UI.openBonusModal()" class="px-3.5 py-2 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-xs font-display font-bold tracking-wider uppercase text-white shrink-0 transition">
+              ALL MISSIONS
+            </button>
+          </div>
+        </div>
+
+        <!-- ==================== GAME OVER OVERLAY ==================== -->
+        <div id="gameOverOverlay" class="hidden safe-top safe-bottom safe-x absolute inset-0 bg-[#09090b]/92 backdrop-blur-sm flex flex-col items-center justify-center p-5 sm:p-8 z-20 text-center">
+          <h2 class="font-display font-bold italic text-4xl sm:text-5xl tracking-wider text-white uppercase mb-1">GAME OVER</h2>
+          <span class="text-xs tracking-[0.25em] text-zinc-400 uppercase font-semibold">YOUR SCORE</span>
+          <div id="goFinalScore" class="font-display font-bold text-5xl sm:text-6xl text-white my-1 tracking-tight">0</div>
+
+          <!-- New Personal Best Badge -->
+          <div id="goNewBestBadge" class="hidden items-center gap-2 px-4 py-1.5 rounded-full bg-amber-500/10 border border-amber-400/40 text-amber-300 text-xs font-bold tracking-wider uppercase mt-1 mb-3">
+            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M19 5h-2V3H7v2H5c-1.1 0-2 .9-2 2v1c0 2.55 1.92 4.63 4.39 4.94A5.01 5.01 0 0 0 11 15.9V19H7v2h10v-2h-4v-3.1a5.01 5.01 0 0 0 3.61-2.96C19.08 12.63 21 10.55 21 8V7c0-1.1-.9-2-2-2z"/></svg>
+            <span>NEW PERSONAL BEST!</span>
+          </div>
+
+          <!-- Run Stats Summary -->
+          <div class="grid grid-cols-3 gap-2 w-full max-w-xs bg-[#111114] border border-zinc-800 rounded-xl p-2.5 my-3 text-center">
+            <div>
+              <span class="text-[10px] text-zinc-400 block uppercase">TIME</span>
+              <span id="goRunTime" class="font-display font-bold text-base text-white">00:00</span>
+            </div>
+            <div class="border-x border-zinc-800">
+              <span class="text-[10px] text-zinc-400 block uppercase">NEAR MISS</span>
+              <span id="goRunNearMiss" class="font-display font-bold text-base text-white">0</span>
+            </div>
+            <div>
+              <span class="text-[10px] text-zinc-400 block uppercase">STARS</span>
+              <span id="goRunStars" class="font-display font-bold text-base text-amber-400">+0 ★</span>
+            </div>
+          </div>
+
+          <!-- Action Buttons matching mockup -->
+          <div class="flex flex-col gap-2.5 w-full max-w-xs mt-2">
+            <button onclick="Game.start()" class="btn-primary-glow w-full py-3.5 rounded-xl font-display font-bold text-lg tracking-wider flex items-center justify-center gap-2.5 cursor-pointer">
+              <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M17.65 6.35A7.958 7.958 0 0 0 12 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08A5.99 5.99 0 0 1 12 18c-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/></svg>
+              <span>TRY AGAIN</span>
+            </button>
+            <button onclick="Game.returnHome()" class="btn-outline-clean w-full py-3 rounded-xl font-display font-bold text-base tracking-wider flex items-center justify-center gap-2 cursor-pointer">
+              <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+              <span>HOME</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Subtle Desktop Control Hint below arena -->
+      <p class="hidden sm:block text-[11px] text-zinc-500 tracking-widest uppercase mt-3">
+        DESKTOP: MOUSE DRAG OR WASD / ARROWS &nbsp;•&nbsp; MOBILE: TOUCH &amp; DRAG ANYWHERE IN ARENA
+      </p>
+    </section>
+
+    <!-- ==================== TAB 2: LEADERBOARD VIEW ==================== -->
+    <section id="view-leaderboard" class="hidden w-full h-full max-w-4xl mx-auto p-4 sm:p-6 flex flex-col overflow-hidden">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4 shrink-0">
+        <div>
+          <h1 class="font-display font-bold italic text-2xl sm:text-3xl tracking-wider uppercase text-white">GLOBAL &amp; LOCAL SURVIVORS</h1>
+          <p class="text-xs text-zinc-400">Top survival records synced across local storage and cloud profiles.</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button onclick="CloudSync.syncNow(true)" class="px-3.5 py-2 rounded-lg bg-[#141418] hover:bg-zinc-800 border border-zinc-700 text-xs font-display font-bold tracking-wider uppercase flex items-center gap-1.5 transition">
+            <svg class="w-3.5 h-3.5 text-emerald-400 fill-current" viewBox="0 0 24 24"><path d="M12 4V1L8 5l4 4V6c3.31 0 6 2.69 6 6 0 1.01-.25 1.97-.7 2.8l1.46 1.46A7.93 7.93 0 0 0 20 12c0-4.42-3.58-8-8-8zm0 14c-3.31 0-6-2.69-6-6 0-1.01.25-1.97.7-2.8L5.24 7.74A7.93 7.93 0 0 0 4 12c0 4.42 3.58 8 8 8v3l4-4-4-4v3z"/></svg>
+            <span>SYNC SCORES</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Leaderboard Table Card -->
+      <div class="flex-1 bg-[#111114] border border-zinc-800 rounded-2xl overflow-hidden flex flex-col">
+        <div class="grid grid-cols-12 px-4 py-3 bg-[#16161b] border-b border-zinc-800 text-[11px] font-bold tracking-wider text-zinc-400 uppercase">
+          <div class="col-span-2 sm:col-span-1">RANK</div>
+          <div class="col-span-5 sm:col-span-5">SURVIVOR</div>
+          <div class="col-span-2 sm:col-span-3 text-right">TIME</div>
+          <div class="col-span-3 sm:col-span-3 text-right">SCORE</div>
+        </div>
+        <div id="leaderboardList" class="flex-1 overflow-y-auto divide-y divide-zinc-800/60">
+          <!-- Populated dynamically via JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: ACHIEVEMENTS VIEW ==================== -->
+    <section id="view-achievements" class="hidden w-full h-full max-w-5xl mx-auto p-4 sm:p-6 flex flex-col overflow-hidden">
+      <div class="flex items-center justify-between mb-4 shrink-0">
+        <div>
+          <h1 class="font-display font-bold italic text-2xl sm:text-3xl tracking-wider uppercase text-white">ACHIEVEMENTS &amp; REWARDS</h1>
+          <p class="text-xs text-zinc-400">Unlock hexagonal badges and claim star bounties for survival milestones.</p>
+        </div>
+        <div class="bg-[#111114] border border-zinc-800 px-3.5 py-2 rounded-xl text-right">
+          <span class="text-[10px] text-zinc-400 uppercase block">UNLOCKED</span>
+          <span id="achievementsProgressText" class="font-display font-bold text-base text-white">0 / 12</span>
+        </div>
+      </div>
+
+      <div id="achievementsGrid" class="flex-1 overflow-y-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 pr-1">
+        <!-- Populated dynamically via JS -->
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: COSMETICS VIEW ==================== -->
+    <section id="view-cosmetics" class="hidden safe-bottom safe-x w-full h-full max-w-7xl mx-auto p-3 sm:p-5 flex flex-col lg:flex-row gap-4 overflow-hidden">
+
+      <!-- Left Category Filter Sidebar -->
+      <aside class="w-full lg:w-48 shrink-0 flex lg:flex-col gap-1.5 overflow-x-auto lg:overflow-visible pb-1 lg:pb-0">
+        <button onclick="CosmeticsUI.setCategory('ALL')" id="cat-ALL" class="cos-cat-btn active flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-display font-bold tracking-wider uppercase transition shrink-0">
+          <span class="w-3.5 h-3.5 rounded-full bg-current inline-block"></span>
+          <span>ALL</span>
+        </button>
+        <button onclick="CosmeticsUI.setCategory('PLAYER')" id="cat-PLAYER" class="cos-cat-btn flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-display font-bold tracking-wider uppercase transition shrink-0">
+          <span class="w-3.5 h-3.5 rounded-full border-2 border-current inline-block"></span>
+          <span>PLAYER</span>
+        </button>
+        <button onclick="CosmeticsUI.setCategory('TRAILS')" id="cat-TRAILS" class="cos-cat-btn flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-display font-bold tracking-wider uppercase transition shrink-0">
+          <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M21 3L3 10.53v.98l6.84 2.65L12.48 21h.98L21 3z"/></svg>
+          <span>TRAILS</span>
+        </button>
+        <button onclick="CosmeticsUI.setCategory('PARTICLES')" id="cat-PARTICLES" class="cos-cat-btn flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-display font-bold tracking-wider uppercase transition shrink-0">
+          <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8z"/></svg>
+          <span>PARTICLES</span>
+        </button>
+        <button onclick="CosmeticsUI.setCategory('BORDERS')" id="cat-BORDERS" class="cos-cat-btn flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-display font-bold tracking-wider uppercase transition shrink-0">
+          <span class="w-3.5 h-3.5 border-2 border-current rounded-xs inline-block"></span>
+          <span>BORDERS</span>
+        </button>
+        <button onclick="CosmeticsUI.setCategory('TITLES')" id="cat-TITLES" class="cos-cat-btn flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-display font-bold tracking-wider uppercase transition shrink-0">
+          <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M5 16L3 5l5.5 5L12 4l3.5 6L21 5l-2 11H5zm14 3c0 .6-.4 1-1 1H6c-.6 0-1-.4-1-1v-1h14v1z"/></svg>
+          <span>TITLES</span>
+        </button>
+      </aside>
+
+      <!-- Center Cosmetics Grid + Bottom Banner -->
+      <div class="flex-1 flex flex-col min-h-0 overflow-hidden">
+        <div id="cosmeticsGrid" class="flex-1 overflow-y-auto grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-5 gap-2.5 sm:gap-3 pr-1 content-start">
+          <!-- Populated dynamically via JS -->
+        </div>
+
+        <!-- Bottom Promo Banner matching mockup -->
+        <div class="mt-3 bg-gradient-to-r from-[#141419] via-[#1b1626] to-[#111114] border border-zinc-800 rounded-xl p-3 flex items-center justify-between gap-3 shrink-0">
+          <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-lg bg-purple-500/15 border border-purple-400/30 flex items-center justify-center text-purple-400 shrink-0">
+              <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            </div>
+            <div>
+              <h4 class="font-display font-bold italic text-sm sm:text-base tracking-wider uppercase text-purple-300">UNLOCK THEM ALL</h4>
+              <p class="text-[11px] text-zinc-400">Complete missions or spend earned stars to become a legend.</p>
+            </div>
+          </div>
+          <button onclick="UI.openBonusModal()" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-display font-bold tracking-wider uppercase text-white shrink-0 transition">
+            MISSIONS
+          </button>
+        </div>
+      </div>
+
+      <!-- Right Detail Showcase Panel (Matching 1000073358.png right sidebar) -->
+      <aside class="w-full lg:w-80 shrink-0 bg-[#111114] border border-zinc-800 rounded-2xl p-4 sm:p-5 flex flex-col justify-between">
+        <div>
+          <!-- Rarity & Name Header -->
+          <div class="text-center">
+            <div class="inline-flex items-center gap-1.5 justify-center">
+              <svg id="detailStarIcon" class="w-4 h-4 text-purple-400 fill-current" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              <h2 id="detailItemName" class="font-display font-bold italic text-2xl sm:text-3xl tracking-wider uppercase text-white">ABSOLUTE</h2>
+            </div>
+            <p id="detailItemRarity" class="text-xs font-bold tracking-[0.2em] uppercase text-purple-400 mt-0.5">LEGENDARY SKIN</p>
+          </div>
+
+          <!-- Live Animated Canvas Preview Box -->
+          <div class="my-4 w-full h-44 sm:h-56 rounded-xl bg-[#07070a] border border-zinc-800/90 relative overflow-hidden flex items-center justify-center shadow-inner">
+            <canvas id="cosmeticPreviewCanvas" class="w-full h-full block"></canvas>
+            <span class="absolute bottom-2 right-2.5 text-[9px] font-mono tracking-widest uppercase text-zinc-500 pointer-events-none">LIVE SHADER PREVIEW</span>
+          </div>
+
+          <!-- Requirement Progress -->
+          <div class="text-center">
+            <span class="text-[10px] font-bold tracking-[0.22em] text-zinc-500 uppercase">UNLOCK REQUIREMENT</span>
+            <div class="flex items-center justify-center gap-1.5 mt-1 text-xs sm:text-sm font-semibold text-zinc-200">
+              <svg class="w-4 h-4 text-purple-400 fill-current" viewBox="0 0 24 24"><path d="M5 16L3 5l5.5 5L12 4l3.5 6L21 5l-2 11H5z"/></svg>
+              <span id="detailReqLabel">Complete 200 Missions</span>
+            </div>
+            <div class="flex items-center gap-2 mt-2">
+              <div class="flex-1 h-2 bg-zinc-800 rounded-full overflow-hidden">
+                <div id="detailReqBar" class="h-full bg-gradient-to-r from-purple-500 to-amber-400 rounded-full transition-all duration-300" style="width: 0%"></div>
+              </div>
+              <span id="detailReqCount" class="text-xs font-display font-bold text-zinc-300">0 / 200</span>
+            </div>
+          </div>
+
+          <!-- Flavor Quote -->
+          <p id="detailFlavorQuote" class="text-center italic text-xs text-zinc-400 mt-4 px-2">
+            "Beyond limits... beyond the game."
+          </p>
+        </div>
+
+        <!-- Equip / Unlock / Locked Action Button -->
+        <div class="mt-4 pt-3 border-t border-zinc-800/80 flex flex-col gap-2">
+          <button id="detailActionBtn" onclick="CosmeticsUI.handleDetailAction()" class="w-full py-3 rounded-xl font-display font-bold text-base tracking-wider uppercase flex items-center justify-center gap-2 transition cursor-pointer">
+            <span>LOCKED</span>
+          </button>
+          <button id="detailStarUnlockBtn" onclick="CosmeticsUI.buyWithStars()" class="hidden w-full py-2 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/40 text-amber-300 font-display font-bold text-xs tracking-wider uppercase items-center justify-center gap-1.5 transition cursor-pointer">
+            <span>INSTANT UNLOCK FOR 500 ★</span>
+          </button>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <!-- ==================== MODAL: MISSIONS & FREE STARS ==================== -->
+  <div id="missionsModal" class="hidden fixed inset-0 bg-black/80 backdrop-blur-xs z-50 flex items-center justify-center p-4">
+    <div class="bg-[#111114] border border-zinc-800 rounded-2xl w-full max-w-lg max-h-[85vh] flex flex-col overflow-hidden shadow-2xl">
+      <div class="px-5 py-4 border-b border-zinc-800 flex items-center justify-between">
+        <div>
+          <h3 class="font-display font-bold italic text-xl tracking-wider uppercase text-white">SURVIVAL MISSIONS</h3>
+          <p class="text-xs text-zinc-400">Complete missions to earn Stars &amp; unlock legendary skins.</p>
+        </div>
+        <button onclick="UI.closeModals()" class="w-8 h-8 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-zinc-300 flex items-center justify-center font-bold">✕</button>
+      </div>
+
+      <div class="p-4 overflow-y-auto space-y-3 flex-1">
+        <!-- Daily Star Supply Box -->
+        <div class="bg-gradient-to-r from-amber-500/10 to-zinc-900 border border-amber-500/30 rounded-xl p-3.5 flex items-center justify-between gap-3">
+          <div>
+            <span class="text-[10px] font-bold uppercase tracking-widest text-amber-400">DAILY SUPPLY DROP</span>
+            <h4 class="font-display font-bold text-base text-white">FREE +150 STARS</h4>
+            <p class="text-xs text-zinc-400">Claim your survival ration once every 24 hours.</p>
+          </div>
+          <button id="btnClaimDaily" onclick="Progression.claimDailyStars()" class="px-4 py-2 rounded-lg bg-amber-400 hover:bg-amber-300 text-black font-display font-bold text-xs tracking-wider uppercase shrink-0 transition">
+            CLAIM
+          </button>
+        </div>
+
+        <!-- Active Missions List -->
+        <div id="modalMissionsList" class="space-y-2.5">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: PLAYER PROFILE, SETTINGS & CLOUD SYNC ==================== -->
+  <div id="profileModal" class="hidden fixed inset-0 bg-black/80 backdrop-blur-xs z-50 flex items-center justify-center p-4">
+    <div class="bg-[#111114] border border-zinc-800 rounded-2xl w-full max-w-lg max-h-[90vh] flex flex-col overflow-hidden shadow-2xl">
+      <div class="px-5 py-4 border-b border-zinc-800 flex items-center justify-between">
+        <div>
+          <h3 class="font-display font-bold italic text-xl tracking-wider uppercase text-white">PLAYER PROFILE &amp; CLOUD</h3>
+          <p class="text-xs text-zinc-400">LocalStorage auto-save + Cross-device Cloud Recovery</p>
+        </div>
+        <button onclick="UI.closeModals()" class="w-8 h-8 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-zinc-300 flex items-center justify-center font-bold">✕</button>
+      </div>
+
+      <div class="p-5 overflow-y-auto space-y-4 flex-1 text-sm">
+        <!-- Username Editor -->
+        <div>
+          <label class="block text-[11px] font-bold uppercase tracking-wider text-zinc-400 mb-1.5">CALLSIGN / USERNAME</label>
+          <div class="flex gap-2">
+            <input id="inputUsername" type="text" maxlength="16" placeholder="ENTER CALLSIGN" class="flex-1 bg-[#09090b] border border-zinc-700 focus:border-white rounded-xl px-3.5 py-2 text-white font-display font-bold tracking-wider uppercase outline-none" />
+            <button onclick="ProfileUI.saveUsername()" class="px-4 py-2 rounded-xl bg-white text-black font-display font-bold text-xs tracking-wider uppercase hover:bg-zinc-200 transition">SAVE</button>
+          </div>
+        </div>
+
+        <!-- Career Stats Grid -->
+        <div class="grid grid-cols-3 gap-2.5 bg-[#09090b] border border-zinc-800 rounded-xl p-3 text-center">
+          <div>
+            <span class="text-[10px] text-zinc-500 uppercase block">BEST SCORE</span>
+            <span id="profBestScore" class="font-display font-bold text-lg text-white">0</span>
+          </div>
+          <div class="border-x border-zinc-800">
+            <span class="text-[10px] text-zinc-500 uppercase block">BEST TIME</span>
+            <span id="profBestTime" class="font-display font-bold text-lg text-white">00:00</span>
+          </div>
+          <div>
+            <span class="text-[10px] text-zinc-500 uppercase block">MISSIONS</span>
+            <span id="profMissions" class="font-display font-bold text-lg text-amber-400">0</span>
+          </div>
+        </div>
+
+        <!-- Settings Toggles -->
+        <div class="space-y-2">
+          <span class="block text-[11px] font-bold uppercase tracking-wider text-zinc-400">GAME SETTINGS</span>
+          <div class="flex items-center justify-between bg-[#09090b] border border-zinc-800 rounded-xl px-3.5 py-2.5">
+            <span class="text-xs font-medium text-zinc-200">Procedural Web Audio SFX</span>
+            <button id="toggleSettingSound" onclick="ProfileUI.toggleSetting('sound')" class="px-3 py-1 rounded-lg text-xs font-bold uppercase bg-white text-black">ON</button>
+          </div>
+          <div class="flex items-center justify-between bg-[#09090b] border border-zinc-800 rounded-xl px-3.5 py-2.5">
+            <span class="text-xs font-medium text-zinc-200">Impact Screen Shake</span>
+            <button id="toggleSettingShake" onclick="ProfileUI.toggleSetting('shake')" class="px-3 py-1 rounded-lg text-xs font-bold uppercase bg-white text-black">ON</button>
+          </div>
+          <div class="flex items-center justify-between bg-[#09090b] border border-zinc-800 rounded-xl px-3.5 py-2.5">
+            <span class="text-xs font-medium text-zinc-200">Mobile Touch Offset (Finger Visibility)</span>
+            <button id="toggleSettingTouchOffset" onclick="ProfileUI.toggleSetting('touchOffset')" class="px-3 py-1 rounded-lg text-xs font-bold uppercase bg-white text-black">ON</button>
+          </div>
+        </div>
+
+        <!-- Cloud Account & Cross-Device Recovery Section -->
+        <div class="bg-[#09090b] border border-zinc-800 rounded-xl p-3.5 space-y-3">
+          <div class="flex items-center justify-between">
+            <div>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-400 flex items-center gap-1.5">
+                <span id="cloudBadgeDot" class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                CLOUD &amp; GUEST RECOVERY
+              </span>
+              <p id="cloudModeText" class="text-[11px] text-zinc-400 mt-0.5">Guest ID: <span id="profGuestId" class="text-zinc-200 font-mono">---</span></p>
+            </div>
+            <button onclick="CloudSync.syncNow(true)" class="px-3 py-1.5 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-500/40 text-emerald-300 font-display font-bold text-xs tracking-wider uppercase transition">
+              CLOUD SAVE
+            </button>
+          </div>
+
+          <!-- Recovery Key / Cross-Device Restore -->
+          <div class="pt-2 border-t border-zinc-800/80 space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[11px] text-zinc-400">Transfer / Recovery Code:</span>
+              <button onclick="ProfileUI.copyRecoveryCode()" class="text-[11px] font-bold text-white underline hover:text-zinc-300">COPY SAVE CODE</button>
+            </div>
+            <div class="flex gap-2">
+              <input id="inputRecoveryCode" type="text" placeholder="Paste Recovery Code or Cloud ID..." class="flex-1 bg-[#111114] border border-zinc-700 rounded-lg px-3 py-1.5 text-xs text-white font-mono outline-none" />
+              <button onclick="ProfileUI.restoreFromCode()" class="px-3 py-1.5 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-xs font-display font-bold uppercase tracking-wider text-white transition">RESTORE</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST NOTIFICATION CONTAINER ==================== -->
+  <div id="toastContainer" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 pointer-events-none max-w-xs w-full"></div>
+
+  <!-- ==================== OPTIONAL FIREBASE CLOUD MODULE (Graceful Fallback) ==================== -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, doc, setDoc, getDoc, collection, getDocs } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    // Safely initialize Firebase if config is present in environment or window.FIREBASE_CONFIG (for GitHub Pages)
+    window.FirebaseBridge = {
+      enabled: false,
+      db: null,
+      auth: null,
+      user: null,
+      appId: typeof __app_id !== 'undefined' ? __app_id : 'last-second-survival-gh',
+
+      async init() {
+        try {
+          let rawConfig = null;
+          if (typeof __firebase_config !== 'undefined' && __firebase_config) {
+            rawConfig = typeof __firebase_config === 'string' ? JSON.parse(__firebase_config) : __firebase_config;
+          } else if (window.FIREBASE_CONFIG && window.FIREBASE_CONFIG.apiKey) {
+            rawConfig = window.FIREBASE_CONFIG;
+          }
+
+          if (!rawConfig || !rawConfig.apiKey) {
+            this.enabled = false;
+            return false;
+          }
+
+          const app = initializeApp(rawConfig);
+          this.auth = getAuth(app);
+          this.db = getFirestore(app);
+
+          if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+            const cred = await signInWithCustomToken(this.auth, __initial_auth_token);
+            this.user = cred.user;
+          } else {
+            const cred = await signInAnonymously(this.auth);
+            this.user = cred.user;
+          }
+
+          this.enabled = Boolean(this.user);
+          return this.enabled;
+        } catch (err) {
+          console.warn("Firebase running in offline/local-first fallback mode:", err.message);
+          this.enabled = false;
+          return false;
+        }
+      },
+
+      async saveProfile(guestId, payload) {
+        if (!this.enabled || !this.user || !this.db) return false;
+        try {
+          const profileRef = doc(this.db, 'artifacts', this.appId, 'public', 'data', 'survivor_profiles', guestId);
+          await setDoc(profileRef, {
+            ...payload,
+            uid: this.user.uid,
+            updatedAt: Date.now()
+          }, { merge: true });
+          return true;
+        } catch (err) {
+          console.warn("Cloud save error:", err.message);
+          return false;
+        }
+      },
+
+      async loadProfile(guestId) {
+        if (!this.enabled || !this.user || !this.db) return null;
+        try {
+          const profileRef = doc(this.db, 'artifacts', this.appId, 'public', 'data', 'survivor_profiles', guestId);
+          const snap = await getDoc(profileRef);
+          return snap.exists() ? snap.data() : null;
+        } catch (err) {
+          console.warn("Cloud load error:", err.message);
+          return null;
+        }
+      },
+
+      async fetchLeaderboard() {
+        if (!this.enabled || !this.user || !this.db) return [];
+        try {
+          const colRef = collection(this.db, 'artifacts', this.appId, 'public', 'data', 'survivor_profiles');
+          const snap = await getDocs(colRef);
+          const list = [];
+          snap.forEach(d => {
+            const data = d.data();
+            if (data && typeof data.bestScore === 'number') {
+              list.push({
+                id: d.id,
+                username: data.username || 'GHOST',
+                title: data.equipped?.title || 'SURVIVOR',
+                bestScore: data.bestScore || 0,
+                bestTime: data.bestTime || 0
+              });
+            }
+          });
+          return list;
+        } catch (err) {
+          console.warn("Leaderboard fetch error:", err.message);
+          return [];
+        }
+      }
+    };
+
+    // Trigger post-boot cloud sync once ready
+    window.addEventListener('DOMContentLoaded', async () => {
+      const ok = await window.FirebaseBridge.init();
+      if (window.CloudSync) {
+        window.CloudSync.onBridgeReady(ok);
+      }
+    });
+  </script>
+
+  <!-- ==================== MAIN GAME ENGINE, DATA & UI LOGIC ==================== -->
+  <script>
+    /**
+     * 1. COSMETICS CATALOG (Matching 1000073358.png & Expanded Categories)
+     */
+    const COSMETICS_CATALOG = [
+      // PLAYER SKINS
+      { id: 'classic', category: 'PLAYER', name: 'Classic', rarity: 'COMMON SKIN', color: '#ffffff', secondary: '#a1a1aa', glow: 'rgba(255,255,255,0.6)', reqMissions: 0, starCost: 0, quote: 'Pure geometric precision. Where every legend begins.' },
+      { id: 'neon_core', category: 'PLAYER', name: 'Neon Core', rarity: 'RARE SKIN', color: '#38bdf8', secondary: '#0284c7', glow: 'rgba(56,189,248,0.8)', reqMissions: 0, starCost: 0, quote: 'High-voltage pulse forged in the cyber grid.' },
+      { id: 'void', category: 'PLAYER', name: 'Void', rarity: 'EPIC SKIN', color: '#a855f7', secondary: '#581c87', glow: 'rgba(168,85,247,0.85)', reqMissions: 3, starCost: 150, quote: 'Stare into the abyss, and the abyss dodges back.' },
+      { id: 'solar_flare', category: 'PLAYER', name: 'Solar Flare', rarity: 'EPIC SKIN', color: '#f59e0b', secondary: '#ea580c', glow: 'rgba(245,158,11,0.9)', reqMissions: 6, starCost: 250, quote: 'A miniature star burning at the edge of collapse.' },
+      { id: 'glitch', category: 'PLAYER', name: 'Glitch', rarity: 'EPIC SKIN', color: '#22d3ee', secondary: '#f43f5e', glow: 'rgba(34,211,238,0.85)', reqMissions: 10, starCost: 350, quote: 'ERROR_404: Hitbox desynchronized from reality.' },
+      { id: 'shadow_king', category: 'PLAYER', name: 'Shadow King', rarity: 'LEGENDARY SKIN', color: '#e4e4e7', secondary: '#18181b', glow: 'rgba(228,228,231,0.75)', reqMissions: 20, starCost: 500, quote: 'Crowned in obsidian spikes and silent dominance.' },
+      { id: 'galaxy_core', category: 'PLAYER', name: 'Galaxy Core', rarity: 'LEGENDARY SKIN', color: '#c084fc', secondary: '#3b82f6', glow: 'rgba(192,132,252,0.9)', reqMissions: 30, starCost: 650, quote: 'Swirling nebulae condensed into a single point.' },
+      { id: 'matrix', category: 'PLAYER', name: 'Matrix', rarity: 'LEGENDARY SKIN', color: '#22c55e', secondary: '#15803d', glow: 'rgba(34,197,94,0.85)', reqMissions: 40, starCost: 800, quote: 'See the trajectories before they even spawn.' },
+      { id: 'blood_moon', category: 'PLAYER', name: 'Blood Moon', rarity: 'MYTHIC SKIN', color: '#ef4444', secondary: '#7f1d1d', glow: 'rgba(239,68,68,0.9)', reqMissions: 50, starCost: 1000, quote: 'Crimson eclipse signaling the final second.' },
+      { id: 'divine_light', category: 'PLAYER', name: 'Divine Light', rarity: 'MYTHIC SKIN', color: '#fde047', secondary: '#ca8a04', glow: 'rgba(253,224,71,0.95)', reqMissions: 60, starCost: 1200, quote: 'Blinding radiance that parts the storm.' },
+      { id: 'demon_aura', category: 'PLAYER', name: 'Demon Aura', rarity: 'MYTHIC SKIN', color: '#f87171', secondary: '#991b1b', glow: 'rgba(248,113,113,0.9)', reqMissions: 75, starCost: 1500, quote: 'Unleashed wrath tempered by razor reflexes.' },
+      { id: 'ice_crown', category: 'PLAYER', name: 'Ice Crown', rarity: 'MYTHIC SKIN', color: '#7dd3fc', secondary: '#0369a1', glow: 'rgba(125,211,252,0.9)', reqMissions: 100, starCost: 1800, quote: 'Absolute zero calm under extreme pressure.' },
+      { id: 'time_fracture', category: 'PLAYER', name: 'Time Fracture', rarity: 'TRANSCENDENT SKIN', color: '#ddd6fe', secondary: '#6d28d9', glow: 'rgba(221,214,254,0.95)', reqMissions: 125, starCost: 2200, quote: 'Shattered hourglass shards orbiting timelessly.' },
+      { id: 'infinity', category: 'PLAYER', name: 'Infinity', rarity: 'TRANSCENDENT SKIN', color: '#a78bfa', secondary: '#4c1d95', glow: 'rgba(167,139,250,0.95)', reqMissions: 150, starCost: 2600, quote: 'Endless loops of survival without end.' },
+      { id: 'absolute', category: 'PLAYER', name: 'Absolute', rarity: 'LEGENDARY SKIN', color: '#fbbf24', secondary: '#09090b', glow: 'rgba(251,191,36,1)', reqMissions: 200, starCost: 3500, quote: 'Beyond limits... beyond the game.' },
+
+      // TRAILS
+      { id: 'trail_none', category: 'TRAILS', name: 'Clean Echo', rarity: 'COMMON TRAIL', color: '#ffffff', secondary: '#52525b', glow: 'rgba(255,255,255,0.4)', reqMissions: 0, starCost: 0, quote: 'Minimalist white slipstream.' },
+      { id: 'trail_ribbon', category: 'TRAILS', name: 'Photon Ribbon', rarity: 'RARE TRAIL', color: '#38bdf8', secondary: '#0284c7', glow: 'rgba(56,189,248,0.7)', reqMissions: 4, starCost: 180, quote: 'Continuous light beam tracing every dodge.' },
+      { id: 'trail_ember', category: 'TRAILS', name: 'Solar Wake', rarity: 'EPIC TRAIL', color: '#f59e0b', secondary: '#b45309', glow: 'rgba(245,158,11,0.8)', reqMissions: 12, starCost: 350, quote: 'Scorched plasma left in your wake.' },
+      { id: 'trail_void', category: 'TRAILS', name: 'Void Rift', rarity: 'LEGENDARY TRAIL', color: '#a855f7', secondary: '#3b0764', glow: 'rgba(168,85,247,0.9)', reqMissions: 25, starCost: 600, quote: 'Tears open space behind your movement.' },
+
+      // PARTICLES
+      { id: 'part_spark', category: 'PARTICLES', name: 'Mono Sparks', rarity: 'COMMON PARTICLE', color: '#ffffff', secondary: '#71717a', glow: 'rgba(255,255,255,0.5)', reqMissions: 0, starCost: 0, quote: 'Crisp geometric dust on near-misses.' },
+      { id: 'part_nova', category: 'PARTICLES', name: 'Starburst', rarity: 'RARE PARTICLE', color: '#fbbf24', secondary: '#d97706', glow: 'rgba(251,191,36,0.8)', reqMissions: 5, starCost: 200, quote: 'Golden sparks erupt on every close call.' },
+      { id: 'part_cyber', category: 'PARTICLES', name: 'Binary Bits', rarity: 'EPIC PARTICLE', color: '#22c55e', secondary: '#14532d', glow: 'rgba(34,197,94,0.8)', reqMissions: 15, starCost: 400, quote: 'Digital fragments scatter across the arena.' },
+
+      // BORDERS
+      { id: 'border_white', category: 'BORDERS', name: 'Pure Frame', rarity: 'COMMON BORDER', color: '#ffffff', secondary: '#27272a', glow: 'rgba(255,255,255,0.2)', reqMissions: 0, starCost: 0, quote: 'Standard containment perimeter.' },
+      { id: 'border_cyber', category: 'BORDERS', name: 'Cyan Grid', rarity: 'RARE BORDER', color: '#38bdf8', secondary: '#0c4a6e', glow: 'rgba(56,189,248,0.45)', reqMissions: 8, starCost: 250, quote: 'Electrified cyan perimeter barrier.' },
+      { id: 'border_gold', category: 'BORDERS', name: 'Sovereign Gold', rarity: 'LEGENDARY BORDER', color: '#fbbf24', secondary: '#78350f', glow: 'rgba(251,191,36,0.5)', reqMissions: 35, starCost: 750, quote: 'Gilded frame reserved for master survivors.' },
+
+      // TITLES
+      { id: 'title_survivor', category: 'TITLES', name: 'SURVIVOR', rarity: 'COMMON TITLE', color: '#ffffff', secondary: '#52525b', glow: 'rgba(255,255,255,0.3)', reqMissions: 0, starCost: 0, quote: 'First step into the arena.' },
+      { id: 'title_phantom', category: 'TITLES', name: 'PHANTOM', rarity: 'RARE TITLE', color: '#38bdf8', secondary: '#0369a1', glow: 'rgba(56,189,248,0.5)', reqMissions: 5, starCost: 150, quote: 'Untouchable ghost slipping past danger.' },
+      { id: 'title_reaper', category: 'TITLES', name: 'TIME REAPER', rarity: 'EPIC TITLE', color: '#a855f7', secondary: '#581c87', glow: 'rgba(168,85,247,0.6)', reqMissions: 18, starCost: 400, quote: 'Stealing seconds from inevitable chaos.' },
+      { id: 'title_absolute', category: 'TITLES', name: 'THE ABSOLUTE', rarity: 'LEGENDARY TITLE', color: '#fbbf24', secondary: '#92400e', glow: 'rgba(251,191,36,0.8)', reqMissions: 100, starCost: 1500, quote: 'Title feared across every leaderboard.' }
+    ];
+
+    /**
+     * 2. ACHIEVEMENTS CATALOG (Hexagonal Rewards matching 1000073357.png)
+     */
+    const ACHIEVEMENTS_CATALOG = [
+      { id: 'ach_first_run', name: 'SURVIVOR', desc: 'Complete your first survival run', reward: 50, icon: 'crown', check: s => s.gamesPlayed >= 1 },
+      { id: 'ach_30s', name: '30 SEC CLUB', desc: 'Survive for 30 seconds in one run', reward: 75, icon: 'hourglass', check: s => s.bestTime >= 30 },
+      { id: 'ach_1min', name: '1 MIN', desc: 'Survive for 60 seconds in one run', reward: 150, icon: 'hourglass', check: s => s.bestTime >= 60 },
+      { id: 'ach_2min', name: '2 MIN', desc: 'Survive for 120 seconds in one run', reward: 300, icon: 'star', check: s => s.bestTime >= 120 },
+      { id: 'ach_3min', name: '3 MIN', desc: 'Survive for 180 seconds in one run', reward: 600, icon: 'skull', check: s => s.bestTime >= 180 },
+      { id: 'ach_nm10', name: 'RAZOR EDGE', desc: 'Perform 10 total Near Misses', reward: 100, icon: 'star', check: s => s.totalNearMisses >= 10 },
+      { id: 'ach_nm100', name: 'UNTOUCHABLE', desc: 'Perform 100 total Near Misses', reward: 350, icon: 'crown', check: s => s.totalNearMisses >= 100 },
+      { id: 'ach_score2500', name: 'RISING CORE', desc: 'Reach a score of 2,500 points', reward: 120, icon: 'star', check: s => s.bestScore >= 2500 },
+      { id: 'ach_score10000', name: 'OVERDRIVE', desc: 'Reach a score of 10,000 points', reward: 400, icon: 'crown', check: s => s.bestScore >= 10000 },
+      { id: 'ach_m10', name: 'DEDICATED', desc: 'Complete 10 Survival Missions', reward: 200, icon: 'star', check: s => s.missionsCompleted >= 10 },
+      { id: 'ach_m50', name: 'VETERAN', desc: 'Complete 50 Survival Missions', reward: 500, icon: 'crown', check: s => s.missionsCompleted >= 50 },
+      { id: 'ach_skins5', name: 'COLLECTOR', desc: 'Unlock 5 different cosmetics', reward: 250, icon: 'crown', check: s => s.unlockedCosmetics.length >= 5 }
+    ];
+
+    /**
+     * 3. PROCEDURAL WEB AUDIO ENGINE (Zero external audio files needed)
+     */
+    const AudioFX = {
+      ctx: null,
+      muted: false,
+
+      init() {
+        if (!this.ctx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (AudioCtx) this.ctx = new AudioCtx();
+        }
+        if (this.ctx && this.ctx.state === 'suspended') {
+          this.ctx.resume().catch(() => {});
+        }
+      },
+
+      toggleMute() {
+        this.muted = !this.muted;
+        State.data.settings.sound = !this.muted;
+        State.save();
+        this.updateIcons();
+        if (!this.muted) {
+          this.init();
+          this.playClick();
+        }
+      },
+
+      updateIcons() {
+        this.muted = !State.data.settings.sound;
+        document.getElementById('iconSoundOn').classList.toggle('hidden', this.muted);
+        document.getElementById('iconSoundOff').classList.toggle('hidden', !this.muted);
+      },
+
+      playTone(freq, endFreq, duration, type = 'sine', vol = 0.15) {
+        if (this.muted) return;
+        this.init();
+        if (!this.ctx) return;
+        try {
+          const now = this.ctx.currentTime;
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, now);
+          if (endFreq !== freq) {
+            osc.frequency.exponentialRampToValueAtTime(Math.max(20, endFreq), now + duration);
+          }
+          gain.gain.setValueAtTime(vol, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(now);
+          osc.stop(now + duration);
+        } catch (e) {}
+      },
+
+      playClick() {
+        this.playTone(620, 880, 0.06, 'triangle', 0.08);
+      },
+
+      playStart() {
+        this.playTone(320, 640, 0.18, 'sine', 0.14);
+        setTimeout(() => this.playTone(480, 960, 0.22, 'triangle', 0.12), 80);
+      },
+
+      playNearMiss() {
+        this.playTone(540, 1180, 0.16, 'sine', 0.14);
+      },
+
+      playLevelUp() {
+        this.playTone(440, 554, 0.12, 'triangle', 0.12);
+        setTimeout(() => this.playTone(554, 659, 0.14, 'triangle', 0.12), 90);
+        setTimeout(() => this.playTone(659, 880, 0.24, 'triangle', 0.14), 180);
+      },
+
+      playMissionComplete() {
+        this.playTone(587.33, 587.33, 0.1, 'sine', 0.15);
+        setTimeout(() => this.playTone(880, 1174.66, 0.28, 'sine', 0.16), 100);
+      },
+
+      playGameOver() {
+        this.playTone(220, 55, 0.45, 'sawtooth', 0.18);
+        this.playTone(150, 42, 0.5, 'square', 0.12);
+      }
+    };
+
+    /**
+     * 4. LOCALSTORAGE STATE ENGINE (Preserves existing player data & works offline)
+     */
+    const STORAGE_KEY = 'last_second_survival_v1';
+
+    const State = {
+      data: null,
+
+      getDefaultState() {
+        const randId = 'GHOST-' + Math.random().toString(36).substring(2, 7).toUpperCase();
+        return {
+          version: 1,
+          guestId: randId,
+          username: randId,
+          bestScore: 0,
+          bestTime: 0,
+          stars: 250,
+          gamesPlayed: 0,
+          totalNearMisses: 0,
+          missionsCompleted: 0,
+          lastDailyClaim: 0,
+          unlockedCosmetics: ['classic', 'neon_core', 'trail_none', 'part_spark', 'border_white', 'title_survivor'],
+          equipped: {
+            PLAYER: 'classic',
+            TRAILS: 'trail_none',
+            PARTICLES: 'part_spark',
+            BORDERS: 'border_white',
+            TITLES: 'title_survivor'
+          },
+          unlockedAchievements: [],
+          activeMissions: [],
+          settings: {
+            sound: true,
+            shake: true,
+            touchOffset: true
+          },
+          localLeaderboard: [
+            { id: 'bot_1', username: 'ZERO_ONE', title: 'THE ABSOLUTE', bestScore: 8450, bestTime: 142 },
+            { id: 'bot_2', username: 'VORTEX', title: 'TIME REAPER', bestScore: 5200, bestTime: 94 },
+            { id: 'bot_3', username: 'KAI_99', title: 'PHANTOM', bestScore: 3180, bestTime: 61 },
+            { id: 'bot_4', username: 'NOVA', title: 'SURVIVOR', bestScore: 1640, bestTime: 34 }
+          ]
+        };
+      },
+
+      load() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          const def = this.getDefaultState();
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            // Deep merge to preserve existing player progress safely across updates
+            this.data = {
+              ...def,
+              ...parsed,
+              equipped: { ...def.equipped, ...(parsed.equipped || {}) },
+              settings: { ...def.settings, ...(parsed.settings || {}) },
+              unlockedCosmetics: Array.from(new Set([...def.unlockedCosmetics, ...(parsed.unlockedCosmetics || [])])),
+              unlockedAchievements: Array.isArray(parsed.unlockedAchievements) ? parsed.unlockedAchievements : [],
+              activeMissions: Array.isArray(parsed.activeMissions) ? parsed.activeMissions : [],
+              localLeaderboard: Array.isArray(parsed.localLeaderboard) && parsed.localLeaderboard.length ? parsed.localLeaderboard : def.localLeaderboard
+            };
+          } else {
+            this.data = def;
+          }
+        } catch (err) {
+          console.warn("Storage load fallback:", err);
+          this.data = this.getDefaultState();
+        }
+        Progression.ensureMissions();
+        this.save();
+      },
+
+      save() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(this.data));
+        } catch (err) {
+          console.warn("LocalStorage write error:", err);
+        }
+      }
+    };
+
+    /**
+     * 5. PROGRESSION, MISSIONS & ACHIEVEMENTS ENGINE
+     */
+    const Progression = {
+      generateMission(tierIndex) {
+        const templates = [
+          { type: 'survive', base: 15, step: 5, label: n => `Survive for ${n} seconds in a single run`, reward: 50 },
+          { type: 'nearmiss', base: 3, step: 2, label: n => `Perform ${n} Near Misses in a single run`, reward: 65 },
+          { type: 'score', base: 800, step: 450, label: n => `Score ${n.toLocaleString()} points in a single run`, reward: 60 },
+          { type: 'total_nm', base: 8, step: 5, label: n => `Accumulate ${n} total Near Misses`, reward: 80 }
+        ];
+        const tpl = templates[tierIndex % templates.length];
+        const scale = Math.floor(tierIndex / templates.length);
+        const target = tpl.base + scale * tpl.step;
+        return {
+          id: 'm_' + tierIndex + '_' + Date.now().toString(36),
+          type: tpl.type,
+          target,
+          progress: 0,
+          desc: tpl.label(target),
+          reward: tpl.reward + scale * 15
+        };
+      },
+
+      ensureMissions() {
+        while (State.data.activeMissions.length < 3) {
+          const seed = State.data.missionsCompleted + State.data.activeMissions.length;
+          State.data.activeMissions.push(this.generateMission(seed));
+        }
+      },
+
+      updateRunProgress(runTimeSec, runNearMisses, runScore, deltaNearMiss = 0) {
+        let completedAny = false;
+        State.data.activeMissions.forEach((m, idx) => {
+          if (m.type === 'survive') m.progress = Math.max(m.progress, Math.floor(runTimeSec));
+          if (m.type === 'nearmiss') m.progress = Math.max(m.progress, runNearMisses);
+          if (m.type === 'score') m.progress = Math.max(m.progress, Math.floor(runScore));
+          if (m.type === 'total_nm' && deltaNearMiss > 0) m.progress += deltaNearMiss;
+
+          if (m.progress >= m.target) {
+            State.data.stars += m.reward;
+            State.data.missionsCompleted += 1;
+            UI.toast(`MISSION COMPLETE! +${m.reward} ★`, 'amber');
+            AudioFX.playMissionComplete();
+            State.data.activeMissions[idx] = this.generateMission(State.data.missionsCompleted + 2);
+            completedAny = true;
+          }
+        });
+
+        if (completedAny) {
+          this.checkAchievements();
+          State.save();
+          UI.refreshAll();
+        }
+      },
+
+      checkAchievements() {
+        let newlyUnlocked = 0;
+        ACHIEVEMENTS_CATALOG.forEach(ach => {
+          if (!State.data.unlockedAchievements.includes(ach.id) && ach.check(State.data)) {
+            State.data.unlockedAchievements.push(ach.id);
+            State.data.stars += ach.reward;
+            newlyUnlocked++;
+            UI.toast(`BADGE UNLOCKED: ${ach.name} (+${ach.reward} ★)`, 'purple');
+          }
+        });
+        if (newlyUnlocked > 0) {
+          AudioFX.playMissionComplete();
+          State.save();
+        }
+      },
+
+      claimDailyStars() {
+        const now = Date.now();
+        const cooldown = 24 * 60 * 60 * 1000;
+        if (now - State.data.lastDailyClaim < cooldown) {
+          UI.toast('Daily supply already claimed! Come back tomorrow.', 'zinc');
+          return;
+        }
+        State.data.lastDailyClaim = now;
+        State.data.stars += 150;
+        State.save();
+        AudioFX.playMissionComplete();
+        UI.toast('CLAIMED +150 STARS!', 'amber');
+        UI.refreshAll();
+      }
+    };
+
+    /**
+     * 6. CLOUD SYNC & RECOVERY MANAGER
+     */
+    const CloudSync = {
+      connected: false,
+
+      onBridgeReady(isConnected) {
+        this.connected = isConnected;
+        const dot = document.getElementById('cloudStatusDot');
+        const badgeDot = document.getElementById('cloudBadgeDot');
+        if (isConnected) {
+          dot.className = 'w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]';
+          badgeDot.className = 'w-2 h-2 rounded-full bg-emerald-400';
+          this.syncNow(false);
+        } else {
+          dot.className = 'w-2 h-2 rounded-full bg-amber-400';
+          badgeDot.className = 'w-2 h-2 rounded-full bg-amber-400';
+        }
+      },
+
+      async syncNow(showToast = false) {
+        // Always update local leaderboard entry first
+        this.upsertLocalLeaderboard();
+        State.save();
+
+        if (!window.FirebaseBridge || !window.FirebaseBridge.enabled) {
+          if (showToast) {
+            UI.toast('Saved locally! Use Recovery Code to transfer across devices.', 'zinc');
+          }
+          UI.renderLeaderboard();
+          return;
+        }
+
+        const payload = {
+          guestId: State.data.guestId,
+          username: State.data.username,
+          bestScore: State.data.bestScore,
+          bestTime: State.data.bestTime,
+          stars: State.data.stars,
+          missionsCompleted: State.data.missionsCompleted,
+          unlockedCosmetics: State.data.unlockedCosmetics,
+          equipped: State.data.equipped,
+          unlockedAchievements: State.data.unlockedAchievements
+        };
+
+        const ok = await window.FirebaseBridge.saveProfile(State.data.guestId, payload);
+        if (showToast) {
+          UI.toast(ok ? 'Cloud Profile Synced!' : 'Saved locally (Cloud unreachable)', ok ? 'emerald' : 'amber');
+        }
+        await UI.renderLeaderboard();
+      },
+
+      upsertLocalLeaderboard() {
+        const list = State.data.localLeaderboard.filter(e => e.id !== State.data.guestId);
+        const equippedTitleObj = COSMETICS_CATALOG.find(c => c.id === State.data.equipped.TITLES);
+        list.push({
+          id: State.data.guestId,
+          username: State.data.username,
+          title: equippedTitleObj ? equippedTitleObj.name : 'SURVIVOR',
+          bestScore: State.data.bestScore,
+          bestTime: State.data.bestTime,
+          isMe: true
+        });
+        list.sort((a, b) => b.bestScore - a.bestScore);
+        State.data.localLeaderboard = list.slice(0, 25);
+      }
+    };
+
+    /**
+     * 7. CORE 60FPS HTML5 CANVAS GAME ENGINE
+     */
+    const Game = {
+      canvas: null,
+      ctx: null,
+      width: 500,
+      height: 500,
+      running: false,
+      animId: null,
+      lastTimestamp: 0,
+
+      // Run metrics
+      elapsed: 0,
+      score: 0,
+      level: 1,
+      nearMissCount: 0,
+      spawnTimer: 0,
+      shakeTime: 0,
+      borderPulse: 0,
+
+      // Entities
+      player: { x: 250, y: 250, vx: 0, vy: 0, radius: 13, trail: [] },
+      obstacles: [],
+      particles: [],
+      pulses: [],
+      floatingTexts: [],
+      bgStars: [],
+
+      // Input state
+      keys: {},
+      pointerActive: false,
+      pointerTarget: { x: 250, y: 250 },
+
+      init() {
+        this.canvas = document.getElementById('gameCanvas');
+        if (!this.canvas) return;
+        this.ctx = this.canvas.getContext('2d');
+        this.resize();
+        window.addEventListener('resize', () => this.resize());
+        document.addEventListener('fullscreenchange', () => UI.syncFullscreenButton());
+
+        // Ambient floating background specks
+        this.bgStars = Array.from({ length: 45 }, () => ({
+          x: Math.random(),
+          y: Math.random(),
+          size: Math.random() * 2 + 1,
+          speed: Math.random() * 0.03 + 0.01,
+          alpha: Math.random() * 0.45 + 0.1
+        }));
+
+        this.bindInputs();
+        this.startLoop();
+      },
+
+      resize() {
+        if (!this.canvas || !this.ctx) return;
+        const container = document.getElementById('arenaContainer');
+        const rect = container ? container.getBoundingClientRect() : { width: 0, height: 0 };
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const fallbackW = Math.max(300, window.innerWidth || 500);
+        const fallbackH = Math.max(300, (window.innerHeight || 500) - 64);
+
+        this.width = rect.width > 50 ? rect.width : fallbackW;
+        this.height = rect.height > 50 ? rect.height : fallbackH;
+        this.canvas.width = Math.floor(this.width * dpr);
+        this.canvas.height = Math.floor(this.height * dpr);
+        this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        if (!this.running) {
+          this.player.x = this.width / 2;
+          this.player.y = this.height / 2;
+        } else {
+          const pad = this.player.radius + 8;
+          this.player.x = Math.max(pad, Math.min(this.width - pad, this.player.x));
+          this.player.y = Math.max(pad, Math.min(this.height - pad, this.player.y));
+        }
+      },
+
+      bindInputs() {
+        window.addEventListener('keydown', e => {
+          this.keys[e.code] = true;
+          if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Space'].includes(e.code) && this.running) {
+            e.preventDefault();
+          }
+        });
+        window.addEventListener('keyup', e => {
+          this.keys[e.code] = false;
+        });
+
+        const getLocalPos = (clientX, clientY, isTouch) => {
+          const rect = this.canvas.getBoundingClientRect();
+          const offsetY = (isTouch && State.data.settings.touchOffset) ? -28 : 0;
+          return {
+            x: Math.max(18, Math.min(this.width - 18, clientX - rect.left)),
+            y: Math.max(18, Math.min(this.height - 18, clientY - rect.top + offsetY))
+          };
+        };
+
+        this.canvas.addEventListener('mousedown', e => {
+          if (!this.running) return;
+          this.pointerActive = true;
+          this.pointerTarget = getLocalPos(e.clientX, e.clientY, false);
+        });
+        window.addEventListener('mousemove', e => {
+          if (!this.running || !this.pointerActive) return;
+          this.pointerTarget = getLocalPos(e.clientX, e.clientY, false);
+        });
+        window.addEventListener('mouseup', () => {
+          this.pointerActive = false;
+        });
+
+        this.canvas.addEventListener('touchstart', e => {
+          if (!this.running || !e.touches || !e.touches[0]) return;
+          e.preventDefault();
+          const t = e.touches[0];
+          this.pointerActive = true;
+          this.pointerTarget = getLocalPos(t.clientX, t.clientY, true);
+        }, { passive: false });
+
+        this.canvas.addEventListener('touchmove', e => {
+          if (!this.running || !e.touches || !e.touches[0]) return;
+          e.preventDefault();
+          const t = e.touches[0];
+          this.pointerActive = true;
+          this.pointerTarget = getLocalPos(t.clientX, t.clientY, true);
+        }, { passive: false });
+
+        this.canvas.addEventListener('touchend', () => {
+          this.pointerActive = false;
+        });
+      },
+
+      start() {
+        AudioFX.init();
+        AudioFX.playStart();
+        this.resize();
+
+        this.running = true;
+        this.elapsed = 0;
+        this.score = 0;
+        this.level = 1;
+        this.nearMissCount = 0;
+        this.spawnTimer = 0.25;
+        this.shakeTime = 0;
+        this.borderPulse = 0;
+        this.obstacles = [];
+        this.particles = [];
+        this.pulses = [];
+        this.floatingTexts = [];
+
+        this.player.x = this.width / 2;
+        this.player.y = this.height / 2;
+        this.player.vx = 0;
+        this.player.vy = 0;
+        this.player.trail = [];
+        this.pointerTarget = { x: this.player.x, y: this.player.y };
+
+        document.getElementById('homeOverlay').classList.add('hidden');
+        document.getElementById('gameOverOverlay').classList.add('hidden');
+        document.getElementById('inGameHud').classList.remove('hidden');
+        document.getElementById('inGameFooter').classList.remove('hidden');
+        this.updateDifficultyBars(1);
+      },
+
+      returnHome() {
+        AudioFX.playClick();
+        this.running = false;
+        document.getElementById('gameOverOverlay').classList.add('hidden');
+        document.getElementById('inGameHud').classList.add('hidden');
+        document.getElementById('inGameFooter').classList.add('hidden');
+        document.getElementById('homeOverlay').classList.remove('hidden');
+        UI.refreshAll();
+      },
+
+      startLoop() {
+        const tick = (timestamp) => {
+          if (!this.lastTimestamp) this.lastTimestamp = timestamp;
+          const dt = Math.min(Math.max((timestamp - this.lastTimestamp) / 1000, 0), 0.05);
+          this.lastTimestamp = timestamp;
+
+          this.update(dt);
+          this.render();
+          this.animId = requestAnimationFrame(tick);
+        };
+        this.animId = requestAnimationFrame(tick);
+      },
+
+      update(dt) {
+        // Animate ambient dust
+        this.bgStars.forEach(s => {
+          s.y -= s.speed * dt;
+          if (s.y < 0) { s.y = 1; s.x = Math.random(); }
+        });
+
+        // Update particles & pulses even during Game Over for smooth shatter finish
+        this.updateEffects(dt);
+
+        if (!this.running) return;
+
+        this.elapsed += dt;
+        const newLevel = Math.floor(this.elapsed / 10) + 1;
+        if (newLevel > this.level) {
+          this.level = newLevel;
+          this.updateDifficultyBars(this.level);
+          AudioFX.playLevelUp();
+          this.floatingTexts.push({
+            x: this.width / 2,
+            y: this.height * 0.28,
+            text: `LEVEL UP!`,
+            sub: `SPEED +${(this.level - 1) * 12}%`,
+            life: 1.25,
+            maxLife: 1.25,
+            color: '#ffffff'
+          });
+        }
+
+        // Passive survival score (50 pts per second)
+        this.score += dt * 50;
+
+        // Player Movement (Keyboard WASD/Arrows + Smooth Pointer/Touch Follow)
+        let kx = 0, ky = 0;
+        if (this.keys['KeyW'] || this.keys['ArrowUp']) ky -= 1;
+        if (this.keys['KeyS'] || this.keys['ArrowDown']) ky += 1;
+        if (this.keys['KeyA'] || this.keys['ArrowLeft']) kx -= 1;
+        if (this.keys['KeyD'] || this.keys['ArrowRight']) kx += 1;
+
+        const moveSpeed = 340;
+        if (kx !== 0 || ky !== 0) {
+          const len = Math.hypot(kx, ky);
+          this.player.x += (kx / len) * moveSpeed * dt;
+          this.player.y += (ky / len) * moveSpeed * dt;
+        } else if (this.pointerActive) {
+          const dx = this.pointerTarget.x - this.player.x;
+          const dy = this.pointerTarget.y - this.player.y;
+          this.player.x += dx * Math.min(1, dt * 18);
+          this.player.y += dy * Math.min(1, dt * 18);
+        }
+
+        // Clamp inside arena walls
+        const pad = this.player.radius + 6;
+        this.player.x = Math.max(pad, Math.min(this.width - pad, this.player.x));
+        this.player.y = Math.max(pad, Math.min(this.height - pad, this.player.y));
+
+        // Record player trail
+        this.player.trail.push({ x: this.player.x, y: this.player.y, life: 0.34, maxLife: 0.34 });
+        if (this.player.trail.length > 26) this.player.trail.shift();
+        this.player.trail.forEach(t => t.life -= dt);
+        if (this.borderPulse > 0) this.borderPulse = Math.max(0, this.borderPulse - dt * 2.2);
+
+        // Spawn Obstacles with escalating frequency scaled cleanly to full-screen area
+        this.spawnTimer -= dt;
+        const areaScale = Math.max(0.65, Math.min(1.45, Math.sqrt((this.width * this.height) / (540 * 540))));
+        const spawnInterval = Math.max(0.18, (0.82 - (this.level - 1) * 0.065) / areaScale);
+        if (this.spawnTimer <= 0) {
+          this.spawnObstacle();
+          this.spawnTimer = spawnInterval;
+        }
+
+        // Update Obstacles & Check Near-Miss / Collision
+        const nearMissRadius = this.player.radius + 36;
+
+        for (let i = this.obstacles.length - 1; i >= 0; i--) {
+          const ob = this.obstacles[i];
+          ob.x += ob.vx * dt;
+          ob.y += ob.vy * dt;
+          ob.rot += ob.rotSpeed * dt;
+
+          // Distance from player to obstacle
+          const dist = Math.hypot(this.player.x - ob.x, this.player.y - ob.y);
+          const hitDist = this.player.radius + ob.radius * 0.78;
+
+          // Collision Check
+          if (dist < hitDist) {
+            this.triggerGameOver();
+            return;
+          }
+
+          // Near-Miss Detection
+          if (!ob.nearMissed && dist < nearMissRadius + ob.radius) {
+            ob.nearMissed = true;
+            this.nearMissCount += 1;
+            State.data.totalNearMisses += 1;
+            this.score += 100;
+            this.borderPulse = 1.0;
+            AudioFX.playNearMiss();
+
+            // Circular ring pulse around player
+            this.pulses.push({
+              x: this.player.x,
+              y: this.player.y,
+              r: this.player.radius,
+              maxR: 54,
+              life: 0.45,
+              maxLife: 0.45
+            });
+
+            // Floating +100 & NEAR MISS!
+            this.floatingTexts.push({
+              x: this.player.x,
+              y: this.player.y - 24,
+              text: '+100',
+              sub: 'NEAR MISS!',
+              life: 0.85,
+              maxLife: 0.85,
+              color: '#ffffff'
+            });
+
+            this.spawnParticles(this.player.x, this.player.y, 10, false);
+            Progression.updateRunProgress(this.elapsed, this.nearMissCount, this.score, 1);
+          }
+
+          // Remove off-screen obstacles
+          if (ob.x < -70 || ob.x > this.width + 70 || ob.y < -70 || ob.y > this.height + 70) {
+            this.obstacles.splice(i, 1);
+          }
+        }
+
+        // Update HUD & Live Missions
+        document.getElementById('hudScore').textContent = Math.floor(this.score);
+        document.getElementById('hudLevel').textContent = this.level;
+        document.getElementById('hudTimer').textContent = UI.formatTime(this.elapsed);
+        Progression.updateRunProgress(this.elapsed, this.nearMissCount, this.score, 0);
+      },
+
+      spawnObstacle() {
+        const shapes = ['square', 'triangle', 'diamond', 'bar', 'star'];
+        const shape = shapes[Math.floor(Math.random() * shapes.length)];
+        const side = Math.floor(Math.random() * 4); // 0: top, 1: right, 2: bottom, 3: left
+        const margin = 26;
+        let x, y;
+
+        if (side === 0) { x = Math.random() * this.width; y = -margin; }
+        else if (side === 1) { x = this.width + margin; y = Math.random() * this.height; }
+        else if (side === 2) { x = Math.random() * this.width; y = this.height + margin; }
+        else { x = -margin; y = Math.random() * this.height; }
+
+        // Aim roughly toward player with slight angular spread so dodging is skill-based
+        const aimAngle = Math.atan2(this.player.y - y, this.player.x - x) + (Math.random() - 0.5) * 0.55;
+        const baseSpeed = 145 + (this.level - 1) * 24 + Math.random() * 45;
+        const radius = shape === 'bar' ? 16 : (11 + Math.random() * 6);
+
+        this.obstacles.push({
+          x,
+          y,
+          vx: Math.cos(aimAngle) * baseSpeed,
+          vy: Math.sin(aimAngle) * baseSpeed,
+          radius,
+          shape,
+          rot: Math.random() * Math.PI * 2,
+          rotSpeed: (Math.random() - 0.5) * 4.5,
+          nearMissed: false
+        });
+      },
+
+      spawnParticles(x, y, count, isExplosion = false) {
+        const partSkin = COSMETICS_CATALOG.find(c => c.id === State.data.equipped.PARTICLES) || COSMETICS_CATALOG[0];
+        for (let i = 0; i < count; i++) {
+          const ang = Math.random() * Math.PI * 2;
+          const spd = isExplosion ? (90 + Math.random() * 260) : (45 + Math.random() * 130);
+          this.particles.push({
+            x,
+            y,
+            vx: Math.cos(ang) * spd,
+            vy: Math.sin(ang) * spd,
+            size: isExplosion ? (3 + Math.random() * 4) : (2 + Math.random() * 3),
+            rot: Math.random() * Math.PI * 2,
+            rotSpeed: (Math.random() - 0.5) * 8,
+            life: isExplosion ? 0.7 : 0.45,
+            maxLife: isExplosion ? 0.7 : 0.45,
+            skinId: partSkin.id,
+            color: i % 2 === 0 ? partSkin.color : '#ffffff'
+          });
+        }
+      },
+
+      updateEffects(dt) {
+        if (this.shakeTime > 0) this.shakeTime -= dt;
+
+        for (let i = this.particles.length - 1; i >= 0; i--) {
+          const p = this.particles[i];
+          p.x += p.vx * dt;
+          p.y += p.vy * dt;
+          p.life -= dt;
+          if (p.life <= 0) this.particles.splice(i, 1);
+        }
+
+        for (let i = this.pulses.length - 1; i >= 0; i--) {
+          const pulse = this.pulses[i];
+          pulse.life -= dt;
+          pulse.r = this.player.radius + (1 - pulse.life / pulse.maxLife) * (pulse.maxR - this.player.radius);
+          if (pulse.life <= 0) this.pulses.splice(i, 1);
+        }
+
+        for (let i = this.floatingTexts.length - 1; i >= 0; i--) {
+          const ft = this.floatingTexts[i];
+          ft.y -= 28 * dt;
+          ft.life -= dt;
+          if (ft.life <= 0) this.floatingTexts.splice(i, 1);
+        }
+      },
+
+      triggerGameOver() {
+        this.running = false;
+        this.pointerActive = false;
+        if (State.data.settings.shake) this.shakeTime = 0.35;
+
+        AudioFX.playGameOver();
+        this.spawnParticles(this.player.x, this.player.y, 34, true);
+
+        const finalScore = Math.floor(this.score);
+        const finalTime = Math.floor(this.elapsed);
+        const earnedStars = Math.max(5, Math.floor(finalScore / 80) + this.nearMissCount * 3);
+
+        const isNewBest = finalScore > State.data.bestScore;
+        if (isNewBest) State.data.bestScore = finalScore;
+        if (finalTime > State.data.bestTime) State.data.bestTime = finalTime;
+
+        State.data.gamesPlayed += 1;
+        State.data.stars += earnedStars;
+
+        Progression.checkAchievements();
+        CloudSync.syncNow(false);
+        UI.refreshAll();
+
+        // Populate Game Over screen
+        document.getElementById('goFinalScore').textContent = finalScore.toLocaleString();
+        document.getElementById('goRunTime').textContent = UI.formatTime(finalTime);
+        document.getElementById('goRunNearMiss').textContent = this.nearMissCount;
+        document.getElementById('goRunStars').textContent = `+${earnedStars} ★`;
+
+        const bestBadge = document.getElementById('goNewBestBadge');
+        if (isNewBest && finalScore > 0) {
+          bestBadge.classList.remove('hidden');
+          bestBadge.classList.add('inline-flex');
+        } else {
+          bestBadge.classList.add('hidden');
+          bestBadge.classList.remove('inline-flex');
+        }
+
+        setTimeout(() => {
+          document.getElementById('inGameHud').classList.add('hidden');
+          document.getElementById('inGameFooter').classList.add('hidden');
+          document.getElementById('gameOverOverlay').classList.remove('hidden');
+        }, 320);
+      },
+
+      updateDifficultyBars(lvl) {
+        const bars = document.getElementById('difficultyBars').children;
+        const activeCount = Math.min(bars.length, lvl);
+        for (let i = 0; i < bars.length; i++) {
+          bars[i].className = i < activeCount
+            ? 'w-1.5 rounded-xs bg-white transition-all'
+            : 'w-1.5 rounded-xs bg-zinc-700 transition-all';
+          bars[i].style.height = `${4 + i * 1.5}px`;
+        }
+      },
+
+      render() {
+        const ctx = this.ctx;
+        ctx.save();
+
+        // Apply impact shake if active
+        if (this.shakeTime > 0) {
+          const mag = (this.shakeTime / 0.35) * 8;
+          ctx.translate((Math.random() - 0.5) * mag, (Math.random() - 0.5) * mag);
+        }
+
+        // Clear Arena Background
+        ctx.fillStyle = '#0a0a0d';
+        ctx.fillRect(0, 0, this.width, this.height);
+
+        // Ambient Starfield Specks
+        this.bgStars.forEach(s => {
+          ctx.fillStyle = `rgba(255,255,255,${s.alpha})`;
+          ctx.fillRect(s.x * this.width, s.y * this.height, s.size, s.size);
+        });
+
+        // Draw Obstacles with Motion Blur Trails
+        this.obstacles.forEach(ob => {
+          // Motion trail gradient
+          const tailX = ob.x - ob.vx * 0.14;
+          const tailY = ob.y - ob.vy * 0.14;
+          const grad = ctx.createLinearGradient(ob.x, ob.y, tailX, tailY);
+          grad.addColorStop(0, 'rgba(255,255,255,0.22)');
+          grad.addColorStop(1, 'rgba(255,255,255,0)');
+          ctx.strokeStyle = grad;
+          ctx.lineWidth = ob.radius * 1.5;
+          ctx.lineCap = 'round';
+          ctx.beginPath();
+          ctx.moveTo(ob.x, ob.y);
+          ctx.lineTo(tailX, tailY);
+          ctx.stroke();
+
+          // Obstacle Geometric Body
+          ctx.save();
+          ctx.translate(ob.x, ob.y);
+          ctx.rotate(ob.rot);
+          ctx.fillStyle = '#ffffff';
+          ctx.shadowColor = 'rgba(255,255,255,0.55)';
+          ctx.shadowBlur = 10;
+
+          this.drawGeometricShape(ctx, ob.shape, ob.radius);
+          ctx.restore();
+        });
+
+        // Draw Near-Miss Ring Pulses
+        this.pulses.forEach(p => {
+          const alpha = Math.max(0, p.life / p.maxLife);
+          ctx.strokeStyle = `rgba(255,255,255,${alpha * 0.85})`;
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.stroke();
+        });
+
+        // Draw Player Trail & Core (when alive)
+        if (this.running) {
+          const trailSkin = COSMETICS_CATALOG.find(c => c.id === State.data.equipped.TRAILS) || COSMETICS_CATALOG[0];
+          const playerSkin = COSMETICS_CATALOG.find(c => c.id === State.data.equipped.PLAYER) || COSMETICS_CATALOG[0];
+          const nowSec = performance.now() / 1000;
+
+          // Upgraded Bespoke Trails
+          this.drawPlayerTrail(ctx, this.player.trail, this.player.radius, trailSkin, nowSec);
+
+          // Subtle Near-Miss Radar Halo
+          ctx.strokeStyle = 'rgba(255,255,255,0.08)';
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.arc(this.player.x, this.player.y, this.player.radius + 36, 0, Math.PI * 2);
+          ctx.stroke();
+
+          // Player Skin Rendering
+          this.drawPlayerSkin(ctx, this.player.x, this.player.y, this.player.radius, playerSkin, nowSec);
+        }
+
+        // Upgraded Bespoke Particles
+        this.particles.forEach(p => {
+          const alpha = Math.max(0, p.life / p.maxLife);
+          ctx.save();
+          ctx.globalAlpha = alpha;
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rot + p.life * 4);
+          ctx.fillStyle = p.color;
+          ctx.shadowColor = p.color;
+          ctx.shadowBlur = 8;
+
+          if (p.skinId === 'part_nova') {
+            // 4-point starburst diamond
+            ctx.beginPath();
+            ctx.moveTo(0, -p.size * 1.6);
+            ctx.lineTo(p.size * 0.5, 0);
+            ctx.lineTo(0, p.size * 1.6);
+            ctx.lineTo(-p.size * 0.5, 0);
+            ctx.closePath();
+            ctx.fill();
+          } else if (p.skinId === 'part_cyber') {
+            // Matrix digital glyph / hollow square
+            ctx.strokeStyle = p.color;
+            ctx.lineWidth = 1.4;
+            ctx.strokeRect(-p.size, -p.size, p.size * 2, p.size * 2);
+          } else {
+            ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size);
+          }
+          ctx.restore();
+        });
+        ctx.globalAlpha = 1;
+
+        // Full-Screen Equipped Border Energy Frame
+        this.drawArenaFrame(ctx, performance.now() / 1000);
+
+        // Draw Floating Popups (+100, NEAR MISS!, LEVEL UP!)
+        this.floatingTexts.forEach(ft => {
+          const alpha = Math.max(0, ft.life / ft.maxLife);
+          ctx.save();
+          ctx.globalAlpha = alpha;
+          ctx.fillStyle = ft.color || '#ffffff';
+          ctx.textAlign = 'center';
+          ctx.font = '700 18px Rajdhani, sans-serif';
+          ctx.fillText(ft.text, ft.x, ft.y);
+          if (ft.sub) {
+            ctx.font = '700 11px Inter, sans-serif';
+            ctx.fillStyle = 'rgba(255,255,255,0.85)';
+            ctx.fillText(ft.sub, ft.x, ft.y - 16);
+          }
+          ctx.restore();
+        });
+
+        ctx.restore();
+      },
+
+      drawGeometricShape(ctx, shape, r) {
+        ctx.beginPath();
+        if (shape === 'square') {
+          ctx.rect(-r * 0.85, -r * 0.85, r * 1.7, r * 1.7);
+        } else if (shape === 'triangle') {
+          for (let i = 0; i < 3; i++) {
+            const a = (i * Math.PI * 2) / 3 - Math.PI / 2;
+            const px = Math.cos(a) * r * 1.15;
+            const py = Math.sin(a) * r * 1.15;
+            i === 0 ? ctx.moveTo(px, py) : ctx.lineTo(px, py);
+          }
+          ctx.closePath();
+        } else if (shape === 'diamond') {
+          ctx.moveTo(0, -r * 1.2);
+          ctx.lineTo(r * 0.85, 0);
+          ctx.lineTo(0, r * 1.2);
+          ctx.lineTo(-r * 0.85, 0);
+          ctx.closePath();
+        } else if (shape === 'bar') {
+          ctx.rect(-r * 1.35, -r * 0.45, r * 2.7, r * 0.9);
+        } else {
+          for (let i = 0; i < 10; i++) {
+            const rad = i % 2 === 0 ? r * 1.15 : r * 0.5;
+            const a = (i * Math.PI) / 5 - Math.PI / 2;
+            const px = Math.cos(a) * rad;
+            const py = Math.sin(a) * rad;
+            i === 0 ? ctx.moveTo(px, py) : ctx.lineTo(px, py);
+          }
+          ctx.closePath();
+        }
+        ctx.fill();
+      },
+
+      drawPlayerTrail(ctx, trail, radius, trailSkin, timeSec) {
+        if (!trail || trail.length < 2) return;
+        ctx.save();
+        if (trailSkin.id === 'trail_ribbon') {
+          // Continuous glowing photon ribbon
+          for (let i = 1; i < trail.length; i++) {
+            const p0 = trail[i - 1];
+            const p1 = trail[i];
+            const ratio = i / trail.length;
+            ctx.strokeStyle = trailSkin.color;
+            ctx.shadowColor = trailSkin.glow;
+            ctx.shadowBlur = 12;
+            ctx.globalAlpha = ratio * 0.65;
+            ctx.lineWidth = radius * ratio * 1.35;
+            ctx.lineCap = 'round';
+            ctx.beginPath();
+            ctx.moveTo(p0.x, p0.y);
+            ctx.lineTo(p1.x, p1.y);
+            ctx.stroke();
+          }
+        } else if (trailSkin.id === 'trail_ember') {
+          // Flickering solar plasma embers
+          for (let i = 0; i < trail.length; i++) {
+            const t = trail[i];
+            if (t.life <= 0) continue;
+            const ratio = i / trail.length;
+            const jitterX = Math.sin(timeSec * 18 + i) * 3.5 * (1 - ratio);
+            const jitterY = Math.cos(timeSec * 18 + i) * 3.5 * (1 - ratio);
+            ctx.fillStyle = i % 2 === 0 ? '#fbbf24' : '#ea580c';
+            ctx.shadowColor = '#f59e0b';
+            ctx.shadowBlur = 10;
+            ctx.globalAlpha = ratio * 0.55;
+            ctx.beginPath();
+            ctx.arc(t.x + jitterX, t.y + jitterY, radius * ratio * 0.95, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        } else if (trailSkin.id === 'trail_void') {
+          // Expanding dark void rings with purple edge
+          for (let i = 0; i < trail.length; i += 2) {
+            const t = trail[i];
+            if (t.life <= 0) continue;
+            const ratio = i / trail.length;
+            ctx.strokeStyle = '#c084fc';
+            ctx.shadowColor = '#a855f7';
+            ctx.shadowBlur = 12;
+            ctx.globalAlpha = ratio * 0.6;
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.arc(t.x, t.y, radius * (0.4 + ratio * 0.7), 0, Math.PI * 2);
+            ctx.stroke();
+          }
+        } else {
+          // Clean Mono Echo
+          for (let i = 0; i < trail.length; i++) {
+            const t = trail[i];
+            if (t.life <= 0) continue;
+            const ratio = i / trail.length;
+            ctx.fillStyle = trailSkin.color;
+            ctx.globalAlpha = ratio * 0.34;
+            ctx.beginPath();
+            ctx.arc(t.x, t.y, radius * ratio * 0.85, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+        ctx.restore();
+      },
+
+      drawArenaFrame(ctx, timeSec) {
+        const borderSkin = COSMETICS_CATALOG.find(c => c.id === State.data.equipped.BORDERS) || COSMETICS_CATALOG[0];
+        const pulseBoost = this.borderPulse * 14;
+        ctx.save();
+        ctx.strokeStyle = borderSkin.color;
+        ctx.shadowColor = borderSkin.glow;
+        ctx.shadowBlur = 14 + pulseBoost;
+        ctx.lineWidth = 2 + this.borderPulse * 2;
+        ctx.strokeRect(1, 1, this.width - 2, this.height - 2);
+
+        // Futuristic corner brackets for Sovereign Gold & Cyan Grid
+        if (borderSkin.id !== 'border_white') {
+          const bracket = 26;
+          ctx.lineWidth = 3.5;
+          ctx.beginPath();
+          // Top-left
+          ctx.moveTo(4, 4 + bracket); ctx.lineTo(4, 4); ctx.lineTo(4 + bracket, 4);
+          // Top-right
+          ctx.moveTo(this.width - 4 - bracket, 4); ctx.lineTo(this.width - 4, 4); ctx.lineTo(this.width - 4, 4 + bracket);
+          // Bottom-left
+          ctx.moveTo(4, this.height - 4 - bracket); ctx.lineTo(4, this.height - 4); ctx.lineTo(4 + bracket, this.height - 4);
+          // Bottom-right
+          ctx.moveTo(this.width - 4 - bracket, this.height - 4); ctx.lineTo(this.width - 4, this.height - 4); ctx.lineTo(this.width - 4, this.height - 4 - bracket);
+          ctx.stroke();
+        }
+        ctx.restore();
+      },
+
+      drawPlayerSkin(ctx, x, y, r, skin, timeSec) {
+        ctx.save();
+        ctx.translate(x, y);
+
+        // Ambient Radial Halo Backdrop
+        const auraGrad = ctx.createRadialGradient(0, 0, r * 0.2, 0, 0, r * 2.4);
+        auraGrad.addColorStop(0, skin.glow);
+        auraGrad.addColorStop(1, 'rgba(0,0,0,0)');
+        ctx.fillStyle = auraGrad;
+        ctx.beginPath();
+        ctx.arc(0, 0, r * 2.4, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.shadowColor = skin.glow;
+        ctx.shadowBlur = 20;
+
+        if (skin.id === 'classic') {
+          // Pure luminous core with subtle inner specular ring
+          ctx.fillStyle = '#ffffff';
+          ctx.beginPath();
+          ctx.arc(0, 0, r, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.strokeStyle = 'rgba(255,255,255,0.45)';
+          ctx.lineWidth = 1.5;
+          ctx.beginPath();
+          ctx.arc(0, 0, r * 1.32, 0, Math.PI * 2);
+          ctx.stroke();
+        } else if (skin.id === 'absolute') {
+          // Black-hole singularity with golden starburst flares & dual tilted accretion rings
+          ctx.save();
+          ctx.rotate(timeSec * 1.2);
+          // Golden cross light flare
+          const flareGrad = ctx.createRadialGradient(0, 0, 2, 0, 0, r * 2.3);
+          flareGrad.addColorStop(0, '#ffffff');
+          flareGrad.addColorStop(0.35, '#fbbf24');
+          flareGrad.addColorStop(1, 'transparent');
+          ctx.fillStyle = flareGrad;
+          ctx.beginPath();
+          ctx.ellipse(0, 0, r * 2.35, r * 0.24, 0, 0, Math.PI * 2);
+          ctx.ellipse(0, 0, r * 0.24, r * 2.35, 0, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Tilted accretion ellipses
+          ctx.strokeStyle = '#fde68a';
+          ctx.lineWidth = 2.4;
+          ctx.beginPath();
+          ctx.ellipse(0, 0, r * 1.85, r * 0.62, 0.45, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.strokeStyle = '#f59e0b';
+          ctx.beginPath();
+          ctx.ellipse(0, 0, r * 1.85, r * 0.62, -0.45, 0, Math.PI * 2);
+          ctx.stroke();
+
+          // Orbiting debris shards
+          for (let i = 0; i < 6; i++) {
+            const a = timeSec * 2.2 + (i * Math.PI) / 3;
+            const ox = Math.cos(a) * r * 1.75;
+            const oy = Math.sin(a) * r * 1.25;
+            ctx.fillStyle = i % 2 === 0 ? '#fbbf24' : '#ffffff';
+            ctx.fillRect(ox - 2, oy - 2, 4, 4);
+          }
+          ctx.restore();
+
+          // Event horizon dark core
+          ctx.fillStyle = '#050507';
+          ctx.beginPath();
+          ctx.arc(0, 0, r * 0.96, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.strokeStyle = '#fbbf24';
+          ctx.lineWidth = 2.8;
+          ctx.stroke();
+        } else if (skin.id === 'infinity') {
+          // Intersecting cosmic violet/cyan orbital gyroscopes
+          for (let k = 0; k < 3; k++) {
+            ctx.save();
+            ctx.rotate(timeSec * (1.1 + k * 0.35) + (k * Math.PI) / 3);
+            ctx.strokeStyle = k === 1 ? '#38bdf8' : '#c084fc';
+            ctx.lineWidth = 2.2;
+            ctx.beginPath();
+            ctx.ellipse(0, 0, r * 1.75, r * 0.68, 0, 0, Math.PI * 2);
+            ctx.stroke();
+            ctx.restore();
+          }
+          ctx.fillStyle = '#09090b';
+          ctx.beginPath();
+          ctx.arc(0, 0, r * 0.9, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.strokeStyle = '#e9d5ff';
+          ctx.lineWidth = 2.6;
+          ctx.stroke();
+        } else if (skin.id === 'galaxy_core') {
+          // Swirling spiral arms
+          ctx.save();
+          ctx.rotate(timeSec * 1.8);
+          for (let arm = 0; arm < 3; arm++) {
+            ctx.rotate((Math.PI * 2) / 3);
+            ctx.strokeStyle = arm % 2 === 0 ? '#c084fc' : '#60a5fa';
+            ctx.lineWidth = 2.6;
+            ctx.beginPath();
+            for (let t = 0; t < 1; t += 0.08) {
+              const rad = r * (0.6 + t * 1.15);
+              const ang = t * 2.4;
+              const px = Math.cos(ang) * rad;
+              const py = Math.sin(ang) * rad;
+              t === 0 ? ctx.moveTo(px, py) : ctx.lineTo(px, py);
+            }
+            ctx.stroke();
+          }
+          ctx.restore();
+          ctx.fillStyle = '#09090b';
+          ctx.beginPath();
+          ctx.arc(0, 0, r * 0.85, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.strokeStyle = '#d8b4fe';
+          ctx.lineWidth = 2.4;
+          ctx.stroke();
+        } else if (skin.id === 'shadow_king' || skin.id === 'ice_crown' || skin.id === 'divine_light') {
+          // Rotating 12-point crown spikes + counter-rotating inner ring
+          const spikes = 12;
+          ctx.save();
+          ctx.rotate(timeSec * 0.9);
+          ctx.fillStyle = skin.color;
+          ctx.beginPath();
+          for (let i = 0; i < spikes * 2; i++) {
+            const rad = i % 2 === 0 ? r * 1.58 : r * 0.96;
+            const a = (i * Math.PI) / spikes;
+            i === 0 ? ctx.moveTo(Math.cos(a) * rad, Math.sin(a) * rad) : ctx.lineTo(Math.cos(a) * rad, Math.sin(a) * rad);
+          }
+          ctx.closePath();
+          ctx.fill();
+          ctx.restore();
+
+          ctx.fillStyle = '#09090b';
+          ctx.beginPath();
+          ctx.arc(0, 0, r * 0.82, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.strokeStyle = skin.color;
+          ctx.lineWidth = 2;
+          ctx.stroke();
+        } else if (skin.id === 'solar_flare' || skin.id === 'demon_aura' || skin.id === 'blood_moon') {
+          // Flickering plasma/flame corona tongues
+          const tongues = 14;
+          ctx.fillStyle = skin.color;
+          ctx.beginPath();
+          for (let i = 0; i <= tongues * 2; i++) {
+            const a = (i * Math.PI) / tongues + timeSec * 1.5;
+            const flicker = i % 2 === 0 ? (1.35 + Math.sin(timeSec * 14 + i * 2) * 0.24) : 0.95;
+            const rad = r * flicker;
+            const px = Math.cos(a) * rad;
+            const py = Math.sin(a) * rad;
+            i === 0 ? ctx.moveTo(px, py) : ctx.lineTo(px, py);
+          }
+          ctx.closePath();
+          ctx.fill();
+
+          ctx.fillStyle = '#09090b';
+          ctx.beginPath();
+          ctx.arc(0, 0, r * 0.88, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.strokeStyle = skin.color;
+          ctx.lineWidth = 2.6;
+          ctx.stroke();
+        } else if (skin.id === 'time_fracture') {
+          // Orbiting crystalline hourglass shards
+          ctx.fillStyle = '#09090b';
+          ctx.beginPath();
+          ctx.arc(0, 0, r * 0.88, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.strokeStyle = '#ddd6fe';
+          ctx.lineWidth = 2.6;
+          ctx.stroke();
+
+          for (let i = 0; i < 8; i++) {
+            const a = timeSec * 1.6 + (i * Math.PI) / 4;
+            ctx.save();
+            ctx.rotate(a);
+            ctx.fillStyle = i % 2 === 0 ? '#ffffff' : '#a78bfa';
+            ctx.beginPath();
+            ctx.moveTo(r * 1.15, 0);
+            ctx.lineTo(r * 1.65, -3.5);
+            ctx.lineTo(r * 1.65, 3.5);
+            ctx.closePath();
+            ctx.fill();
+            ctx.restore();
+          }
+        } else if (skin.id === 'matrix') {
+          // Digital rotating square reticle + green core
+          ctx.save();
+          ctx.rotate(timeSec * 1.4);
+          ctx.strokeStyle = '#22c55e';
+          ctx.lineWidth = 2;
+          ctx.strokeRect(-r * 1.18, -r * 1.18, r * 2.36, r * 2.36);
+          ctx.rotate(Math.PI / 4);
+          ctx.strokeStyle = '#86efac';
+          ctx.strokeRect(-r * 1.05, -r * 1.05, r * 2.1, r * 2.1);
+          ctx.restore();
+
+          ctx.fillStyle = '#052e16';
+          ctx.beginPath();
+          ctx.arc(0, 0, r * 0.82, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.strokeStyle = '#4ade80';
+          ctx.lineWidth = 2.5;
+          ctx.stroke();
+        } else if (skin.id === 'glitch') {
+          // Chromatic RGB jitter aberration
+          const jx = Math.sin(timeSec * 37) * 2.8;
+          const jy = Math.cos(timeSec * 29) * 2.2;
+          ctx.strokeStyle = '#22d3ee';
+          ctx.lineWidth = 3;
+          ctx.beginPath();
+          ctx.arc(-2.5 + jx, jy, r, 0, Math.PI * 2);
+          ctx.stroke();
+
+          ctx.strokeStyle = '#f43f5e';
+          ctx.beginPath();
+          ctx.arc(2.5 - jx, -jy, r, 0, Math.PI * 2);
+          ctx.stroke();
+
+          ctx.fillStyle = '#ffffff';
+          ctx.beginPath();
+          ctx.arc(0, 0, r * 0.65, 0, Math.PI * 2);
+          ctx.fill();
+        } else {
+          // Luminous Ring Core (Neon Core, Void)
+          ctx.fillStyle = '#09090b';
+          ctx.beginPath();
+          ctx.arc(0, 0, r, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.strokeStyle = skin.color;
+          ctx.lineWidth = 3.4;
+          ctx.beginPath();
+          ctx.arc(0, 0, r, 0, Math.PI * 2);
+          ctx.stroke();
+
+          // Orbiting energy nodes
+          for (let i = 0; i < 4; i++) {
+            const a = timeSec * 3.2 + (i * Math.PI) / 2;
+            ctx.fillStyle = '#ffffff';
+            ctx.beginPath();
+            ctx.arc(Math.cos(a) * (r * 1.32), Math.sin(a) * (r * 1.32), 2.2, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+
+        ctx.restore();
+      }
+    };
+
+    /**
+     * 8. COSMETICS VIEW & ANIMATED SHOWCASE CONTROLLER
+     */
+    const CosmeticsUI = {
+      currentCategory: 'ALL',
+      selectedItemId: 'absolute',
+      previewAnimId: null,
+      cardCanvases: [],
+
+      init() {
+        this.selectedItemId = State.data.equipped.PLAYER || 'classic';
+        this.renderGrid();
+        this.selectItem(this.selectedItemId);
+        this.startPreviewLoop();
+      },
+
+      setCategory(cat) {
+        AudioFX.playClick();
+        this.currentCategory = cat;
+        document.querySelectorAll('.cos-cat-btn').forEach(btn => {
+          btn.classList.remove('active', 'bg-white', 'text-black');
+          btn.classList.add('text-zinc-400', 'hover:text-white', 'hover:bg-zinc-900');
+        });
+        const activeBtn = document.getElementById('cat-' + cat);
+        if (activeBtn) {
+          activeBtn.classList.add('active', 'bg-white', 'text-black');
+          activeBtn.classList.remove('text-zinc-400', 'hover:text-white', 'hover:bg-zinc-900');
+        }
+        this.renderGrid();
+      },
+
+      renderGrid() {
+        const grid = document.getElementById('cosmeticsGrid');
+        const items = this.currentCategory === 'ALL'
+          ? COSMETICS_CATALOG
+          : COSMETICS_CATALOG.filter(i => i.category === this.currentCategory);
+
+        grid.innerHTML = items.map(item => {
+          const isUnlocked = State.data.unlockedCosmetics.includes(item.id) || State.data.missionsCompleted >= item.reqMissions;
+          if (isUnlocked && !State.data.unlockedCosmetics.includes(item.id)) {
+            State.data.unlockedCosmetics.push(item.id);
+            State.save();
+          }
+          const isEquipped = State.data.equipped[item.category] === item.id;
+          const isSelected = this.selectedItemId === item.id;
+
+          return `
+            <button onclick="CosmeticsUI.selectItem('${item.id}')"
+              class="group relative bg-gradient-to-b from-[#15151b] to-[#0d0d11] hover:from-[#1d1d26] hover:to-[#121218] border ${isSelected ? 'border-white shadow-[0_0_24px_rgba(255,255,255,0.16)]' : 'border-zinc-800/90'} rounded-xl p-2.5 flex flex-col items-center justify-between aspect-[4/4.3] transition text-center cursor-pointer overflow-hidden">
+              <!-- Subtle Rarity Radial Spotlight -->
+              <div class="absolute inset-0 opacity-25 group-hover:opacity-45 transition pointer-events-none"
+                style="background: radial-gradient(circle at 50% 48%, ${item.glow} 0%, transparent 68%);"></div>
+
+              <span class="relative z-10 text-xs font-bold tracking-wide text-zinc-100 truncate w-full">${item.name}</span>
+
+              <!-- Live Animated Mini-Canvas Emblem -->
+              <div class="relative z-10 my-auto flex items-center justify-center w-16 h-16">
+                <canvas data-skin-id="${item.id}" width="84" height="84" class="cos-card-canvas w-16 h-16 pointer-events-none"></canvas>
+              </div>
+
+              <!-- Status Pill -->
+              <div class="relative z-10 w-full py-1 px-1.5 rounded-md text-[10px] font-bold tracking-wide truncate
+                ${isEquipped ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40' :
+                  isUnlocked ? 'bg-zinc-800/95 text-emerald-400' : 'bg-zinc-900/95 text-zinc-400 border border-zinc-800'}">
+                ${isEquipped ? '✓ EQUIPPED' : isUnlocked ? '✓ OWNED' : `🔒 ${item.reqMissions} Missions`}
+              </div>
+            </button>
+          `;
+        }).join('');
+
+        this.cardCanvases = Array.from(grid.querySelectorAll('.cos-card-canvas'));
+      },
+
+      selectItem(itemId) {
+        this.selectedItemId = itemId;
+        const item = COSMETICS_CATALOG.find(i => i.id === itemId) || COSMETICS_CATALOG[0];
+        const isUnlocked = State.data.unlockedCosmetics.includes(item.id) || State.data.missionsCompleted >= item.reqMissions;
+        const isEquipped = State.data.equipped[item.category] === item.id;
+
+        document.getElementById('detailItemName').textContent = item.name;
+        document.getElementById('detailItemRarity').textContent = item.rarity;
+        document.getElementById('detailItemRarity').style.color = item.color;
+        document.getElementById('detailStarIcon').style.color = item.color;
+        document.getElementById('detailFlavorQuote').textContent = `"${item.quote}"`;
+
+        const currentMissions = Math.min(State.data.missionsCompleted, item.reqMissions);
+        const pct = item.reqMissions === 0 ? 100 : Math.min(100, (State.data.missionsCompleted / item.reqMissions) * 100);
+        document.getElementById('detailReqLabel').textContent = item.reqMissions === 0 ? 'Starter Unlocked' : `Complete ${item.reqMissions} Missions`;
+        document.getElementById('detailReqBar').style.width = `${pct}%`;
+        document.getElementById('detailReqCount').textContent = `${currentMissions} / ${item.reqMissions}`;
+
+        const actionBtn = document.getElementById('detailActionBtn');
+        const starUnlockBtn = document.getElementById('detailStarUnlockBtn');
+
+        if (isEquipped) {
+          actionBtn.className = 'w-full py-3 rounded-xl font-display font-bold text-base tracking-wider uppercase flex items-center justify-center gap-2 bg-emerald-500/20 border border-emerald-400/50 text-emerald-300 cursor-default';
+          actionBtn.innerHTML = '<span>✓ EQUIPPED</span>';
+          starUnlockBtn.classList.add('hidden');
+          starUnlockBtn.classList.remove('flex');
+        } else if (isUnlocked) {
+          actionBtn.className = 'btn-primary-glow w-full py-3 rounded-xl font-display font-bold text-base tracking-wider uppercase flex items-center justify-center gap-2 cursor-pointer';
+          actionBtn.innerHTML = '<span>EQUIP</span>';
+          starUnlockBtn.classList.add('hidden');
+          starUnlockBtn.classList.remove('flex');
+        } else {
+          actionBtn.className = 'w-full py-3 rounded-xl font-display font-bold text-base tracking-wider uppercase flex items-center justify-center gap-2 bg-zinc-900 border border-zinc-700 text-zinc-400 cursor-not-allowed';
+          actionBtn.innerHTML = '<span>🔒 LOCKED</span>';
+          if (item.starCost > 0) {
+            starUnlockBtn.classList.remove('hidden');
+            starUnlockBtn.classList.add('flex');
+            starUnlockBtn.innerHTML = `<span>INSTANT UNLOCK FOR ${item.starCost} ★</span>`;
+          } else {
+            starUnlockBtn.classList.add('hidden');
+          }
+        }
+
+        this.renderGrid();
+      },
+
+      handleDetailAction() {
+        const item = COSMETICS_CATALOG.find(i => i.id === this.selectedItemId);
+        if (!item) return;
+        const isUnlocked = State.data.unlockedCosmetics.includes(item.id) || State.data.missionsCompleted >= item.reqMissions;
+        if (!isUnlocked) {
+          UI.toast(`Complete ${item.reqMissions} missions or unlock with Stars!`, 'zinc');
+          return;
+        }
+        AudioFX.playClick();
+        State.data.equipped[item.category] = item.id;
+        State.save();
+        UI.applyEquippedBorder();
+        UI.refreshAll();
+        this.selectItem(item.id);
+        UI.toast(`Equipped ${item.name}!`, 'emerald');
+      },
+
+      buyWithStars() {
+        const item = COSMETICS_CATALOG.find(i => i.id === this.selectedItemId);
+        if (!item || item.starCost <= 0) return;
+        if (State.data.stars < item.starCost) {
+          UI.toast(`Not enough Stars! Need ${item.starCost} ★`, 'amber');
+          return;
+        }
+        State.data.stars -= item.starCost;
+        if (!State.data.unlockedCosmetics.includes(item.id)) {
+          State.data.unlockedCosmetics.push(item.id);
+        }
+        State.data.equipped[item.category] = item.id;
+        Progression.checkAchievements();
+        State.save();
+        AudioFX.playMissionComplete();
+        UI.applyEquippedBorder();
+        UI.refreshAll();
+        this.selectItem(item.id);
+        UI.toast(`Unlocked & Equipped ${item.name}!`, 'purple');
+      },
+
+      startPreviewLoop() {
+        const canvas = document.getElementById('cosmeticPreviewCanvas');
+        if (!canvas) return;
+        const ctx = canvas.getContext('2d');
+        const renderPreview = (ts) => {
+          const t = ts / 1000;
+
+          // 1. Render Large Showcase Stage (when Cosmetics tab is visible)
+          if (UI.activeTab === 'cosmetics') {
+            const rect = canvas.getBoundingClientRect();
+            if (rect.width > 0 && rect.height > 0) {
+              canvas.width = rect.width;
+              canvas.height = rect.height;
+              ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+              const item = COSMETICS_CATALOG.find(i => i.id === this.selectedItemId) || COSMETICS_CATALOG[0];
+              const cx = canvas.width / 2;
+              const cy = canvas.height / 2;
+
+              // Multi-layered cosmic radial backdrop
+              const grad = ctx.createRadialGradient(cx, cy, 4, cx, cy, 105);
+              grad.addColorStop(0, item.glow);
+              grad.addColorStop(0.55, 'rgba(24,24,32,0.35)');
+              grad.addColorStop(1, 'transparent');
+              ctx.fillStyle = grad;
+              ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+              // Subtle orbiting ambient stars around showcase core
+              for (let s = 0; s < 14; s++) {
+                const ang = t * 0.7 + s * 1.1;
+                const dist = 46 + (s % 4) * 14;
+                const sx = cx + Math.cos(ang) * dist;
+                const sy = cy + Math.sin(ang) * (dist * 0.65);
+                ctx.fillStyle = s % 2 === 0 ? item.color : '#ffffff';
+                ctx.globalAlpha = 0.35 + 0.35 * Math.sin(t * 3 + s);
+                ctx.fillRect(sx - 1.5, sy - 1.5, 3, 3);
+              }
+              ctx.globalAlpha = 1;
+
+              this.renderItemArtwork(ctx, cx, cy, 32, item, t);
+            }
+
+            // 2. Render Live Animated Mini-Canvases on every Cosmetic Card
+            for (let i = 0; i < this.cardCanvases.length; i++) {
+              const cCanvas = this.cardCanvases[i];
+              const skinId = cCanvas.dataset.skinId;
+              const item = COSMETICS_CATALOG.find(x => x.id === skinId);
+              if (!item) continue;
+              const cCtx = cCanvas.getContext('2d');
+              cCtx.clearRect(0, 0, cCanvas.width, cCanvas.height);
+              this.renderItemArtwork(cCtx, cCanvas.width / 2, cCanvas.height / 2, 16, item, t);
+            }
+          }
+
+          this.previewAnimId = requestAnimationFrame(renderPreview);
+        };
+        this.previewAnimId = requestAnimationFrame(renderPreview);
+      },
+
+      renderItemArtwork(ctx, cx, cy, r, item, t) {
+        if (item.category === 'PLAYER') {
+          Game.drawPlayerSkin(ctx, cx, cy, r, item, t);
+        } else if (item.category === 'TRAILS') {
+          const fakeTrail = [];
+          for (let i = 0; i < 16; i++) {
+            const p = i / 15;
+            const ang = t * 3.5 - (1 - p) * 2.2;
+            fakeTrail.push({
+              x: cx + Math.cos(ang) * (r * 0.9),
+              y: cy + Math.sin(ang) * (r * 0.9),
+              life: p
+            });
+          }
+          Game.drawPlayerTrail(ctx, fakeTrail, r * 0.55, item, t);
+          const head = fakeTrail[fakeTrail.length - 1];
+          ctx.fillStyle = '#ffffff';
+          ctx.beginPath();
+          ctx.arc(head.x, head.y, r * 0.42, 0, Math.PI * 2);
+          ctx.fill();
+        } else if (item.category === 'PARTICLES') {
+          for (let i = 0; i < 12; i++) {
+            const ang = (i * Math.PI * 2) / 12 + t * 0.8;
+            const pulse = ((t * 0.9 + (i % 3) * 0.33) % 1);
+            const dist = r * 0.35 + pulse * r * 1.45;
+            const px = cx + Math.cos(ang) * dist;
+            const py = cy + Math.sin(ang) * dist;
+            ctx.save();
+            ctx.globalAlpha = 1 - pulse;
+            ctx.fillStyle = i % 2 === 0 ? item.color : '#ffffff';
+            ctx.translate(px, py);
+            ctx.rotate(t * 4 + i);
+            ctx.fillRect(-3, -3, 6, 6);
+            ctx.restore();
+          }
+        } else if (item.category === 'BORDERS') {
+          const box = r * 1.35;
+          ctx.save();
+          ctx.strokeStyle = item.color;
+          ctx.shadowColor = item.glow;
+          ctx.shadowBlur = 14;
+          ctx.lineWidth = 3;
+          ctx.strokeRect(cx - box, cy - box, box * 2, box * 2);
+          ctx.restore();
+        } else if (item.category === 'TITLES') {
+          ctx.save();
+          ctx.strokeStyle = item.color;
+          ctx.shadowColor = item.glow;
+          ctx.shadowBlur = 12;
+          ctx.lineWidth = 2;
+          ctx.strokeRect(cx - r * 1.65, cy - r * 0.55, r * 3.3, r * 1.1);
+          ctx.fillStyle = item.color;
+          ctx.font = `700 ${Math.max(10, Math.floor(r * 0.48))}px Rajdhani, sans-serif`;
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(item.name, cx, cy);
+          ctx.restore();
+        }
+      }
+    };
+
+    /**
+     * 9. UI NAVIGATION, MODALS & PROFILE CONTROLLERS
+     */
+    const UI = {
+      activeTab: 'play',
+
+      async toggleFullscreen() {
+        AudioFX.playClick();
+        try {
+          if (!document.fullscreenElement) {
+            await document.documentElement.requestFullscreen();
+          } else {
+            await document.exitFullscreen();
+          }
+        } catch (err) {
+          this.toast('Edge-to-edge full viewport active (browser fullscreen restricted here).', 'zinc');
+        }
+        this.syncFullscreenButton();
+      },
+
+      syncFullscreenButton() {
+        const isFs = Boolean(document.fullscreenElement);
+        const enterIcon = document.getElementById('iconFsEnter');
+        const exitIcon = document.getElementById('iconFsExit');
+        const label = document.getElementById('labelFsState');
+        if (enterIcon) enterIcon.classList.toggle('hidden', isFs);
+        if (exitIcon) exitIcon.classList.toggle('hidden', !isFs);
+        if (label) label.textContent = isFs ? 'EXIT' : 'FULL';
+        setTimeout(() => Game.resize(), 60);
+      },
+
+      switchTab(tabName) {
+        AudioFX.playClick();
+        this.activeTab = tabName;
+
+        ['play', 'leaderboard', 'achievements', 'cosmetics'].forEach(t => {
+          document.getElementById('view-' + t).classList.toggle('hidden', t !== tabName);
+          const navBtn = document.getElementById('nav-' + t);
+          if (navBtn) navBtn.classList.toggle('active', t === tabName);
+        });
+
+        if (tabName === 'play') {
+          setTimeout(() => Game.resize(), 30);
+        } else if (tabName === 'leaderboard') {
+          this.renderLeaderboard();
+        } else if (tabName === 'achievements') {
+          this.renderAchievements();
+        } else if (tabName === 'cosmetics') {
+          CosmeticsUI.setCategory(CosmeticsUI.currentCategory);
+          CosmeticsUI.selectItem(CosmeticsUI.selectedItemId);
+        }
+      },
+
+      formatTime(sec) {
+        const total = Math.max(0, Math.floor(sec));
+        const m = String(Math.floor(total / 60)).padStart(2, '0');
+        const s = String(total % 60).padStart(2, '0');
+        return `${m}:${s}`;
+      },
+
+      applyEquippedBorder() {
+        const arena = document.getElementById('arenaContainer');
+        const borderSkin = COSMETICS_CATALOG.find(c => c.id === State.data.equipped.BORDERS) || COSMETICS_CATALOG[0];
+        arena.style.borderColor = borderSkin.color;
+        arena.style.boxShadow = `0 0 40px ${borderSkin.glow}`;
+      },
+
+      refreshAll() {
+        const d = State.data;
+        document.getElementById('headerStarsCount').textContent = d.stars.toLocaleString();
+        document.getElementById('headerUsername').textContent = d.username;
+        document.getElementById('homePlayerName').textContent = d.username;
+        document.getElementById('homeBestScore').textContent = d.bestScore.toLocaleString();
+        document.getElementById('homeBestTime').textContent = this.formatTime(d.bestTime);
+        document.getElementById('homeMissionsDone').textContent = `${d.missionsCompleted} / 200`;
+
+        const titleObj = COSMETICS_CATALOG.find(c => c.id === d.equipped.TITLES);
+        document.getElementById('homePlayerTitle').textContent = titleObj ? titleObj.name : 'SURVIVOR';
+
+        // Active Mission Card on Home
+        const m = d.activeMissions[0];
+        if (m) {
+          document.getElementById('homeMissionDesc').textContent = m.desc;
+          document.getElementById('homeMissionReward').textContent = `+${m.reward} ★`;
+          const pct = Math.min(100, (m.progress / m.target) * 100);
+          document.getElementById('homeMissionBar').style.width = `${pct}%`;
+        }
+
+        AudioFX.updateIcons();
+        this.applyEquippedBorder();
+      },
+
+      async renderLeaderboard() {
+        CloudSync.upsertLocalLeaderboard();
+        let entries = [...State.data.localLeaderboard];
+
+        if (window.FirebaseBridge && window.FirebaseBridge.enabled) {
+          const cloudEntries = await window.FirebaseBridge.fetchLeaderboard();
+          const map = new Map();
+          entries.forEach(e => map.set(e.id, e));
+          cloudEntries.forEach(ce => {
+            const existing = map.get(ce.id);
+            if (!existing || ce.bestScore >= existing.bestScore) {
+              map.set(ce.id, { ...ce, isMe: ce.id === State.data.guestId });
+            }
+          });
+          entries = Array.from(map.values()).sort((a, b) => b.bestScore - a.bestScore);
+        }
+
+        const container = document.getElementById('leaderboardList');
+        container.innerHTML = entries.map((entry, idx) => {
+          const rank = idx + 1;
+          const rankBadge = rank === 1 ? 'text-amber-400' : rank === 2 ? 'text-zinc-200' : rank === 3 ? 'text-amber-600' : 'text-zinc-500';
+          return `
+            <div class="grid grid-cols-12 items-center px-4 py-3 ${entry.isMe ? 'bg-white/[0.06]' : 'hover:bg-white/[0.02]'} transition">
+              <div class="col-span-2 sm:col-span-1 font-display font-bold text-base ${rankBadge}">#${rank}</div>
+              <div class="col-span-5 sm:col-span-5 flex items-center gap-2 min-w-0">
+                <span class="font-display font-bold text-sm sm:text-base text-white truncate">${entry.username}</span>
+                <span class="hidden sm:inline-block text-[10px] font-bold uppercase px-1.5 py-0.5 rounded bg-zinc-800 text-zinc-300 shrink-0">${entry.title || 'SURVIVOR'}</span>
+                ${entry.isMe ? '<span class="text-[9px] font-bold uppercase px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300">YOU</span>' : ''}
+              </div>
+              <div class="col-span-2 sm:col-span-3 text-right font-display font-semibold text-sm text-zinc-300">${this.formatTime(entry.bestTime)}</div>
+              <div class="col-span-3 sm:col-span-3 text-right font-display font-bold text-base text-white">${entry.bestScore.toLocaleString()}</div>
+            </div>
+          `;
+        }).join('');
+      },
+
+      renderAchievements() {
+        const unlockedSet = new Set(State.data.unlockedAchievements);
+        document.getElementById('achievementsProgressText').textContent = `${unlockedSet.size} / ${ACHIEVEMENTS_CATALOG.length}`;
+
+        const grid = document.getElementById('achievementsGrid');
+        grid.innerHTML = ACHIEVEMENTS_CATALOG.map(ach => {
+          const unlocked = unlockedSet.has(ach.id);
+          return `
+            <div class="bg-[#111114] border ${unlocked ? 'border-white/40' : 'border-zinc-800/80 opacity-65'} rounded-2xl p-4 flex items-center gap-4 transition">
+              <!-- Hexagonal Emblem matching 1000073357.png -->
+              <div class="w-14 h-14 shrink-0 hex-badge ${unlocked ? 'bg-white text-black' : 'bg-zinc-800 text-zinc-500'} flex items-center justify-center">
+                ${this.getAchievementSvg(ach.icon)}
+              </div>
+              <div class="flex-1 min-w-0">
+                <div class="flex items-center justify-between gap-2">
+                  <h4 class="font-display font-bold text-base tracking-wider uppercase text-white truncate">${ach.name}</h4>
+                  <span class="text-xs font-bold ${unlocked ? 'text-emerald-400' : 'text-amber-400'} shrink-0">${unlocked ? '✓ CLAIMED' : `+${ach.reward} ★`}</span>
+                </div>
+                <p class="text-xs text-zinc-400 mt-0.5">${ach.desc}</p>
+              </div>
+            </div>
+          `;
+        }).join('');
+      },
+
+      getAchievementSvg(type) {
+        if (type === 'crown') return '<svg class="w-7 h-7 fill-current" viewBox="0 0 24 24"><path d="M5 16L3 5l5.5 5L12 4l3.5 6L21 5l-2 11H5z"/></svg>';
+        if (type === 'hourglass') return '<svg class="w-7 h-7 fill-current" viewBox="0 0 24 24"><path d="M6 2v6h.01L6 8.01 10 12l-4 4 .01.01H6V22h12v-5.99h-.01L18 16l-4-4 4-3.99-.01-.01H18V2H6z"/></svg>';
+        if (type === 'skull') return '<svg class="w-7 h-7 fill-current" viewBox="0 0 24 24"><path d="M12 2a9 9 0 0 0-9 9c0 3.1 1.56 5.82 4 7.42V21h10v-2.58c2.44-1.6 4-4.32 4-7.42a9 9 0 0 0-9-9zm-3 11a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm6 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3z"/></svg>';
+        return '<svg class="w-7 h-7 fill-current" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>';
+      },
+
+      openBonusModal() {
+        AudioFX.playClick();
+        const list = document.getElementById('modalMissionsList');
+        list.innerHTML = State.data.activeMissions.map(m => {
+          const pct = Math.min(100, (m.progress / m.target) * 100);
+          return `
+            <div class="bg-[#09090b] border border-zinc-800 rounded-xl p-3.5">
+              <div class="flex items-center justify-between text-xs mb-1.5">
+                <span class="font-semibold text-white">${m.desc}</span>
+                <span class="font-display font-bold text-amber-400 shrink-0 ml-2">+${m.reward} ★</span>
+              </div>
+              <div class="flex items-center gap-2.5">
+                <div class="flex-1 h-2 bg-zinc-800 rounded-full overflow-hidden">
+                  <div class="h-full bg-white rounded-full transition-all" style="width: ${pct}%"></div>
+                </div>
+                <span class="text-xs font-display font-bold text-zinc-400">${Math.min(m.progress, m.target)} / ${m.target}</span>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        const dailyBtn = document.getElementById('btnClaimDaily');
+        const ready = (Date.now() - State.data.lastDailyClaim) >= 24 * 60 * 60 * 1000;
+        dailyBtn.textContent = ready ? 'CLAIM' : 'CLAIMED';
+        dailyBtn.className = ready
+          ? 'px-4 py-2 rounded-lg bg-amber-400 hover:bg-amber-300 text-black font-display font-bold text-xs tracking-wider uppercase shrink-0 transition cursor-pointer'
+          : 'px-4 py-2 rounded-lg bg-zinc-800 text-zinc-500 font-display font-bold text-xs tracking-wider uppercase shrink-0 cursor-default';
+
+        document.getElementById('missionsModal').classList.remove('hidden');
+      },
+
+      openProfileModal() {
+        AudioFX.playClick();
+        ProfileUI.populate();
+        document.getElementById('profileModal').classList.remove('hidden');
+      },
+
+      closeModals() {
+        AudioFX.playClick();
+        document.getElementById('missionsModal').classList.add('hidden');
+        document.getElementById('profileModal').classList.add('hidden');
+      },
+
+      toast(msg, tone = 'white') {
+        const container = document.getElementById('toastContainer');
+        const el = document.createElement('div');
+        const borderColors = {
+          amber: 'border-amber-400/50 text-amber-200',
+          purple: 'border-purple-400/50 text-purple-200',
+          emerald: 'border-emerald-400/50 text-emerald-200',
+          zinc: 'border-zinc-700 text-zinc-200',
+          white: 'border-white/40 text-white'
+        };
+        el.className = `bg-[#111114]/95 border ${borderColors[tone] || borderColors.white} px-4 py-2.5 rounded-xl shadow-xl text-xs font-display font-bold tracking-wider uppercase backdrop-blur-md transition-all duration-300`;
+        el.textContent = msg;
+        container.appendChild(el);
+        setTimeout(() => {
+          el.style.opacity = '0';
+          el.style.transform = 'translateY(8px)';
+          setTimeout(() => el.remove(), 300);
+        }, 2800);
+      }
+    };
+
+    const ProfileUI = {
+      populate() {
+        const d = State.data;
+        document.getElementById('inputUsername').value = d.username;
+        document.getElementById('profBestScore').textContent = d.bestScore.toLocaleString();
+        document.getElementById('profBestTime').textContent = UI.formatTime(d.bestTime);
+        document.getElementById('profMissions').textContent = d.missionsCompleted;
+        document.getElementById('profGuestId').textContent = d.guestId;
+
+        this.updateToggleBtn('toggleSettingSound', d.settings.sound);
+        this.updateToggleBtn('toggleSettingShake', d.settings.shake);
+        this.updateToggleBtn('toggleSettingTouchOffset', d.settings.touchOffset);
+      },
+
+      updateToggleBtn(elId, isOn) {
+        const btn = document.getElementById(elId);
+        btn.textContent = isOn ? 'ON' : 'OFF';
+        btn.className = isOn
+          ? 'px-3 py-1 rounded-lg text-xs font-bold uppercase bg-white text-black transition'
+          : 'px-3 py-1 rounded-lg text-xs font-bold uppercase bg-zinc-800 text-zinc-400 transition';
+      },
+
+      toggleSetting(key) {
+        State.data.settings[key] = !State.data.settings[key];
+        State.save();
+        AudioFX.updateIcons();
+        AudioFX.playClick();
+        this.populate();
+      },
+
+      saveUsername() {
+        const raw = document.getElementById('inputUsername').value.trim().toUpperCase().replace(/[^A-Z0-9_-]/g, '');
+        if (!raw || raw.length < 2) {
+          UI.toast('Enter at least 2 alphanumeric characters.', 'amber');
+          return;
+        }
+        State.data.username = raw.slice(0, 16);
+        CloudSync.syncNow(false);
+        UI.refreshAll();
+        AudioFX.playClick();
+        UI.toast(`Callsign updated to ${State.data.username}!`, 'emerald');
+      },
+
+      copyRecoveryCode() {
+        // Generate compact portable recovery token encoding progress
+        const snapshot = {
+          g: State.data.guestId,
+          u: State.data.username,
+          s: State.data.bestScore,
+          t: State.data.bestTime,
+          st: State.data.stars,
+          m: State.data.missionsCompleted,
+          c: State.data.unlockedCosmetics,
+          e: State.data.equipped,
+          a: State.data.unlockedAchievements
+        };
+        const code = 'LSS1:' + btoa(JSON.stringify(snapshot));
+        const temp = document.createElement('textarea');
+        temp.value = code;
+        document.body.appendChild(temp);
+        temp.select();
+        document.execCommand('copy');
+        document.body.removeChild(temp);
+        UI.toast('Recovery Code copied to clipboard!', 'emerald');
+      },
+
+      async restoreFromCode() {
+        const val = document.getElementById('inputRecoveryCode').value.trim();
+        if (!val) {
+          UI.toast('Paste a valid Recovery Code or Guest ID first.', 'amber');
+          return;
+        }
+
+        try {
+          if (val.startsWith('LSS1:')) {
+            const parsed = JSON.parse(atob(val.slice(5)));
+            State.data.guestId = parsed.g || State.data.guestId;
+            State.data.username = parsed.u || State.data.username;
+            State.data.bestScore = Math.max(State.data.bestScore, parsed.s || 0);
+            State.data.bestTime = Math.max(State.data.bestTime, parsed.t || 0);
+            State.data.stars = Math.max(State.data.stars, parsed.st || 0);
+            State.data.missionsCompleted = Math.max(State.data.missionsCompleted, parsed.m || 0);
+            State.data.unlockedCosmetics = Array.from(new Set([...State.data.unlockedCosmetics, ...(parsed.c || [])]));
+            if (parsed.e) State.data.equipped = { ...State.data.equipped, ...parsed.e };
+            if (parsed.a) State.data.unlockedAchievements = Array.from(new Set([...State.data.unlockedAchievements, ...parsed.a]));
+
+            State.save();
+            UI.refreshAll();
+            CosmeticsUI.renderGrid();
+            this.populate();
+            UI.toast('Save Data Restored Successfully!', 'emerald');
+            return;
+          }
+
+          // Otherwise attempt Cloud lookup by Guest ID
+          if (window.FirebaseBridge && window.FirebaseBridge.enabled) {
+            const cloudDoc = await window.FirebaseBridge.loadProfile(val.toUpperCase());
+            if (cloudDoc) {
+              State.data.guestId = val.toUpperCase();
+              State.data.username = cloudDoc.username || State.data.username;
+              State.data.bestScore = Math.max(State.data.bestScore, cloudDoc.bestScore || 0);
+              State.data.bestTime = Math.max(State.data.bestTime, cloudDoc.bestTime || 0);
+              State.data.stars = Math.max(State.data.stars, cloudDoc.stars || 0);
+              State.data.missionsCompleted = Math.max(State.data.missionsCompleted, cloudDoc.missionsCompleted || 0);
+              State.data.unlockedCosmetics = Array.from(new Set([...State.data.unlockedCosmetics, ...(cloudDoc.unlockedCosmetics || [])]));
+              if (cloudDoc.equipped) State.data.equipped = { ...State.data.equipped, ...cloudDoc.equipped };
+              State.save();
+              UI.refreshAll();
+              CosmeticsUI.renderGrid();
+              this.populate();
+              UI.toast('Cloud Account Recovered!', 'emerald');
+              return;
+            }
+          }
+
+          UI.toast('Invalid Recovery Code or Cloud ID not found.', 'amber');
+        } catch (err) {
+          UI.toast('Could not parse Recovery Code.', 'amber');
+        }
+      }
+    };
+
+    // Boot Application
+    window.addEventListener('DOMContentLoaded', () => {
+      State.load();
+      UI.refreshAll();
+      Game.init();
+      CosmeticsUI.init();
+      CosmeticsUI.setCategory('ALL');
+    });
+  </script>
+</body>
+</html>
